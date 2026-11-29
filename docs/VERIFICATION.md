@@ -89,3 +89,12 @@ Not claimed: production booking/payment/account integration, real-device perform
 - Checked at 1440px, 768px, 390px and 320px: the form follows the contact section at every width, with no horizontal overflow. Phone fields use one column and the section has a 58px gap below the callback panel.
 - Confirmed the restored callback button opens the existing pickup dialog. No request or WhatsApp message was sent.
 - Production build, including type checks, passed. Screenshot: `screenshots/pezvo-contact-stacked-mobile.jpg`.
+
+## Animated care journey — 2026-11-29
+
+- Replaced the static process block on the homepage and How it works page with an original PEZVO shirt/phone, collection bag, steam finishing and garment-cover illustration sequence. No competitor artwork or code reused; focused research notes are in `research/laundrywala-2026-11-29.md`.
+- Manual stage selection, next/restart, play-through progression, end-of-tour stop, keyboard-focus pause and off-screen pause were exercised in the browser. Play is opt-in. The timer also stops when the document becomes hidden. Reduced-motion handling is implemented in JavaScript and CSS; OS preference emulation was not performed.
+- Inspected all four stages at 320px and 768px, with visual checks at 390px and 1440px. No horizontal overflow. Controls precede the scene in both DOM and visual order; narrow controls exceed 44px height. At 320px the expanded board remains 943px high across all four stages, with only one description visible/exposed at a time.
+- Confirmed homepage integration, link to the full page, delivery FAQ expansion and the pickup CTA opening the existing callback dialog. No enquiry was submitted. The full page includes garment preparation, price/delivery confirmation and links to existing rate, coverage and business enquiry pages.
+- Final production build and type checks passed. Existing six test suites passed with mocked requests. Final local smoke checks passed for 20 routes and 18 media/SEO resources. No new dependencies; journey code is imported only on the homepage and How it works page.
+- Screenshots: `screenshots/pezvo-animated-journey-desktop.jpg` and `screenshots/pezvo-animated-journey-mobile.jpg`.

@@ -57,3 +57,9 @@ See `docs/AUDIT.md` and `docs/VERIFICATION.md` for the audit and checks.
 On `/contact`, the original contact details and personal-pickup callback panel appear first. The bulk enquiry form sits in a separate section below them, with single-column fields on small phones.
 
 `BusinessEnquiryForm` on `/contact` and `/business` prepares a structured WhatsApp draft to the existing PEZVO number in `src/lib/site.ts`. Visitors validate their details, review them and choose **Continue to WhatsApp**, then send in WhatsApp. This flow does not use the pickup lead endpoint, email delivery or browser storage, and does not report delivery before the customer sends the draft. `/business` selects commercial care and requires an organisation name. Validation and message-preservation checks run with `npm test`.
+
+### Interactive care journey
+
+The homepage and `/how-it-works` share `CareJourney`: four illustrated stages with manual controls and an optional 19.2-second play-through. The tour runs once, stops on manual/keyboard interaction or when the section/page becomes hidden, and honours reduced-motion preferences. Original SVG artwork avoids additional video downloads or animation dependencies. The dedicated page adds pickup preparation, practical FAQs and links to coverage, pricing and commercial enquiries. This is a service explanation, not live order tracking.
+
+Design review: `docs/research/laundrywala-2026-11-29.md`.
