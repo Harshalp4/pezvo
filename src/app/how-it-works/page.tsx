@@ -24,7 +24,7 @@ export default function How() {
     <PageHeader kicker="EFFORTLESS, FROM START TO FINISH" lead="A little less laundry." accent="A lot more living." sub="A closer look at what happens between your doorstep and a freshly cared-for wardrobe." />
     <CareJourney expanded />
     <section className="pz-section"><div className="pz-container pz-preparation">
-      <figure className="pz-preparation-photo"><Image src="/media/blazer-care.webp" alt="A navy blazer receiving careful steam finishing" fill sizes="(max-width: 760px) 100vw, 42vw" /><figcaption>THE LITTLE DETAILS. ALWAYS CONSIDERED.</figcaption></figure>
+      <figure className="pz-preparation-photo"><Image src="/media/precision-press.webp" alt="A white shirt being carefully pressed by gloved hands" fill sizes="(max-width: 760px) 100vw, 42vw" /><figcaption>THE LITTLE DETAILS. ALWAYS CONSIDERED.</figcaption></figure>
       <div><p className="pz-eyebrow">BEFORE WE ARRIVE</p><h2>A little preparation.<br /><em>We’ll take it from there.</em></h2>
         <ol>
           <li><div><h3>Keep your favourites together.</h3><p>Set aside the pieces you’d like collected and empty pockets of personal belongings.</p></div></li>

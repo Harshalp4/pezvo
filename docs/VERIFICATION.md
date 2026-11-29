@@ -90,7 +90,9 @@ Not claimed: production booking/payment/account integration, real-device perform
 - Confirmed the restored callback button opens the existing pickup dialog. No request or WhatsApp message was sent.
 - Production build, including type checks, passed. Screenshot: `screenshots/pezvo-contact-stacked-mobile.jpg`.
 
-## Animated care journey — 2026-11-29
+## Animated care journey — 2026-11-29 (superseded)
+
+The illustrated controls below were replaced after user feedback; see the photographic revision.
 
 - Replaced the static process block on the homepage and How it works page with an original PEZVO shirt/phone, collection bag, steam finishing and garment-cover illustration sequence. No competitor artwork or code reused; focused research notes are in `research/laundrywala-2026-11-29.md`.
 - Manual stage selection, next/restart, play-through progression, end-of-tour stop, keyboard-focus pause and off-screen pause were exercised in the browser. Play is opt-in. The timer also stops when the document becomes hidden. Reduced-motion handling is implemented in JavaScript and CSS; OS preference emulation was not performed.
@@ -98,3 +100,14 @@ Not claimed: production booking/payment/account integration, real-device perform
 - Confirmed homepage integration, link to the full page, delivery FAQ expansion and the pickup CTA opening the existing callback dialog. No enquiry was submitted. The full page includes garment preparation, price/delivery confirmation and links to existing rate, coverage and business enquiry pages.
 - Final production build and type checks passed. Existing six test suites passed with mocked requests. Final local smoke checks passed for 20 routes and 18 media/SEO resources. No new dependencies; journey code is imported only on the homepage and How it works page.
 - Screenshots: `screenshots/pezvo-animated-journey-desktop.jpg` and `screenshots/pezvo-animated-journey-mobile.jpg`.
+
+
+## Photographic care journey — 2026-11-29
+
+- Replaced the tabbed illustration board with four continuously readable chapters on the homepage and How it works page. Existing PEZVO atelier, collection, blazer-care and delivery photographs now carry the story. The old SVG component, play timer and stage controls are removed.
+- Desktop uses one sticky photo area with a subtle crossfade as the corresponding chapter enters the reading area. All four transitions were checked while scrolling. The photo remains below the fixed header, and no text sits over the garments. No scroll interception or timed playback is used.
+- At 768px, photos and copy form a two-column sequence; at 390px and 320px they form a single column. No horizontal overflow was found. All four explanations remain visible without interaction. The new footer link and pickup button have at least 44px touch height.
+- Reduced-motion CSS disables photo and chapter-line transitions. This was verified in source; OS preference emulation was not performed. Content is rendered in full from the server and does not depend on reveal animations.
+- The pickup CTA opened the existing callback dialog; no request was submitted. Homepage integration and the dedicated-page link were checked. Preparation and FAQ content remain available.
+- Final production build, including type checks, passed. All six existing mocked suites passed, and the final smoke check passed for 20 public routes and 18 media/SEO resources. No new packages or media downloads were added.
+- Screenshots: `screenshots/pezvo-photographic-journey-desktop.jpg`, `screenshots/pezvo-photographic-journey-care.jpg` and `screenshots/pezvo-photographic-journey-mobile.jpg`.
