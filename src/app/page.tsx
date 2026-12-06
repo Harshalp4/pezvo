@@ -5,13 +5,11 @@ import CinematicHero from "@/components/pezvo/CinematicHero";
 import { Introduction, SignatureServices, Closing } from "@/components/pezvo/Sections";
 import CareJourney from "@/components/pezvo/CareJourney";
 import CareStory from "@/components/pezvo/CareStory";
-import OfferStrip from "@/components/offers/OfferStrip";
 import RewardsSection from "@/components/offers/RewardsSection";
 import PincodeCheck from "@/components/home/PincodeCheck";
 import { getServices, getZones, getTestimonials, fromPrice } from "@/lib/api";
 export const revalidate=3600;
 export default async function Home(){const [{services,live},{zones},reviews]=await Promise.all([getServices(),getZones(),getTestimonials()]);return <>
-<OfferStrip/>
 <CinematicHero/>
 <div className="pz-promise-strip"><span>Considered garment care</span><i><BrandDrop /></i><span>Pickup at your doorstep</span><i><BrandDrop /></i><span>Priced by the piece</span><i><BrandDrop /></i><span>Freshness, Delivered.</span></div>
 <Introduction/><SignatureServices services={services}/><CareJourney/><CareStory/><RewardsSection/>

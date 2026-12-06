@@ -20,7 +20,7 @@ export default function Header() {
   return <header className="pz-header"><div className="pz-header-inner">
     <Link href="/" aria-label="PEZVO home" className="pz-logo"><BrandLogo priority /></Link>
     <nav aria-label="Main navigation" className="pz-desktop-nav">{NAV_LINKS.map(link => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined}>{link.label}</Link>)}</nav>
-    <a className="pz-button pz-header-book" href={APP_URL}>Book now <ArrowUpRight size={17} /></a>
+    <a className="pz-button pz-header-book" href={APP_URL}>Book a pickup <ArrowUpRight size={17} /></a>
     <button ref={trigger} className="pz-menu-toggle" aria-label={expanded ? "Close menu" : "Open menu"} aria-controls="mobile-menu" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? <X /> : <Menu />}</button>
-  </div>{expanded && <nav id="mobile-menu" className="pz-mobile-nav" aria-label="Mobile navigation"><Link href="/" onClick={() => setExpanded(false)}>Home</Link>{NAV_LINKS.map(l => <Link href={l.href} key={l.href} onClick={() => setExpanded(false)}>{l.label}<ArrowUpRight size={18} /></Link>)}<a className="pz-button" href={APP_URL}>Book now <ArrowUpRight size={18}/></a><button className="pz-text-link" onClick={() => { setExpanded(false); open({ source: "mobile-menu" }); }}>Prefer a call? Request a callback</button></nav>}</header>;
+  </div>{expanded && <nav id="mobile-menu" className="pz-mobile-nav" aria-label="Mobile navigation"><Link href="/" onClick={() => setExpanded(false)}>Home</Link>{NAV_LINKS.map(l => <Link href={l.href} key={l.href} onClick={() => setExpanded(false)}>{l.label}<ArrowUpRight size={18} /></Link>)}<a className="pz-button" href={APP_URL}>Book a pickup <ArrowUpRight size={18}/></a><button className="pz-text-link" onClick={() => { setExpanded(false); open({ source: "mobile-menu" }); }}>Prefer a call? Request a callback</button></nav>}</header>;
 }

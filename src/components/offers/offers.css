@@ -32,3 +32,5 @@
 .pz-save-box b{display:block;color:#044F60;font-size:17px;margin-bottom:4px}
 .pz-save-box span{font-size:13.5px;color:#5a4a33;line-height:1.55}
 @media(max-width:850px){.pz-reward-grid,.pz-save-box{grid-template-columns:minmax(0,1fr)}.pz-rules{grid-template-columns:minmax(0,1fr)}}
+.pz-week-offer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#044F60;color:#fff;border-radius:14px;padding:12px 18px;margin:6px 0 18px;font-size:14px}
+.pz-week-offer a{color:#F2D9B0;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;margin-left:auto}

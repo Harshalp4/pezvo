@@ -1,16 +1,24 @@
 import "./offers.css";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { APP_URL, getRewards, ordinal } from "@/lib/offers";
+import { APP_URL, getLiveOffers, getRewards, offerTerms, ordinal } from "@/lib/offers";
 
 /** The three always-on rewards, with numbers from the admin settings. */
 export default async function RewardsSection() {
-  const r = await getRewards();
+  const [r, offers] = await Promise.all([getRewards(), getLiveOffers()]);
+  const offer = offers[0];
   return (
     <section className="pz-section pz-rewards" id="rewards">
       <div className="pz-container">
         <p className="pz-eyebrow">REWARDS THAT ADD UP</p>
         <h2>Fresh clothes.<br /><em>Smaller bills.</em></h2>
+        {offer && (
+          <div className="pz-week-offer" role="region" aria-label="This week's offer">
+            <span>This week: {offer.text}{offerTerms(offer) ? ` · ${offerTerms(offer)}` : ""}</span>
+            <span className="pz-offer-code">{offer.code}</span>
+            <a href={APP_URL}>Book with this code</a>
+          </div>
+        )}
         <div className="pz-reward-grid">
           {r.welcomeAmount > 0 && (
             <div className="pz-reward">
