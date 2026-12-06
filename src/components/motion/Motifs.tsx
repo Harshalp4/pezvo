@@ -21,7 +21,7 @@ export function RouteDraw({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 150 60" fill="none" className={className} aria-hidden="true" width="150" height="60">
       <motion.path
         d="M12 46 C40 46 46 14 76 14 C106 14 112 46 138 46"
-        stroke="#073D4B"
+        stroke="#044F60"
         strokeWidth="2"
         strokeLinecap="round"
         initial={reduce ? { pathLength: 1 } : { pathLength: 0 }}
@@ -29,7 +29,7 @@ export function RouteDraw({ className = "" }: { className?: string }) {
         viewport={VIEWPORT}
         transition={{ duration: reduce ? 0 : 1.4, ease: "easeOut" }}
       />
-      <circle cx="12" cy="46" r="4" fill="#073D4B" />
+      <circle cx="12" cy="46" r="4" fill="#044F60" />
       <motion.circle
         cx="138"
         cy="46"

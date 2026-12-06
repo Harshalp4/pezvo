@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "PEZVO — Freshness, Delivered.", images: ["/opengraph-image"] },
   robots: { index: !!process.env.NEXT_PUBLIC_SITE_URL, follow: !!process.env.NEXT_PUBLIC_SITE_URL },
 };
-export const viewport: Viewport = { themeColor: "#073D4B", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#044F60", width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const organization = { "@context": "https://schema.org", "@type": "Organization", name: "PEZVO", url: site.url, logo: `${site.url}/brand/pezvo-logo-droplet.png`, slogan: site.promise };
   return <html lang="en-IN"><body>

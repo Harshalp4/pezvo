@@ -5,6 +5,9 @@ import { ArrowDown, Check, ShieldCheck } from "lucide-react";
 import RateCard from "@/components/pezvo/RateCard";
 import { Closing } from "@/components/pezvo/Sections";
 import { getServices } from "@/lib/api";
+import Link from "next/link";
+import { getRewards, ordinal } from "@/lib/offers";
+import "@/components/offers/offers.css";
 import "./pricing.css";
 
 export const metadata: Metadata = {
@@ -15,7 +18,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default async function Pricing({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
-  const [{ service }, { services, live }] = await Promise.all([searchParams, getServices()]);
+  const [{ service }, { services, live }, r] = await Promise.all([searchParams, getServices(), getRewards()]);
   return <>
     <section className="pz-price-intro">
       <div className="pz-container pz-price-intro-grid">
@@ -34,6 +37,11 @@ export default async function Pricing({ searchParams }: { searchParams: Promise<
       {!live && <p className="pz-pricing-notice">Indicative prices. Our team will confirm current rates and availability when you book.</p>}
       <RateCard services={services} initialService={service} />
       <p className="pz-pricing-units">Garments are priced per piece. Carpet and sofa-cover units are shown with each item.</p>
+      <div className="pz-save-box" aria-label="Ways to save">
+        <div><b>₹{r.welcomeAmount} welcome wallet</b><span>Up to ₹{r.walletMax} off each of your first orders.</span></div>
+        <div><b>Every {ordinal(r.ordersNeeded + 1)} order free</b><span>{r.ordersNeeded} orders of ₹{r.stampMin}+ in {r.windowDays} days, then one free up to ₹{r.freeOrderCap}.</span></div>
+        <div><b>{r.coinEarnPercent}% back in coins</b><span>On every order. <Link href="/offers">See all offers →</Link></span></div>
+      </div>
     </div></section>
     <Closing />
   </>;

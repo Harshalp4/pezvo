@@ -1,0 +1,34 @@
+/* Offers: Pezvo app colours. Teal #044F60 leads; gold #D4A35B fills only
+   (gold text on light uses #896026); cream #F5EBDC for offer bands. */
+.pz-offer-strip{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#044F60;color:#fff;padding:12px 18px;font-size:13px;line-height:1.4;text-align:center}
+.pz-offer-strip b{color:#F2D9B0;font-weight:600}
+.pz-offer-code{display:inline-flex;align-items:center;gap:6px;background:#D4A35B;color:#30200B;border-radius:100px;padding:5px 12px;font-weight:700;letter-spacing:.06em;font-size:12px;white-space:nowrap}
+.pz-offer-strip a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.pz-rewards{background:#F5EBDC;color:#30200B}
+.pz-rewards .pz-eyebrow{color:#896026}
+.pz-rewards h2{color:#044F60}
+.pz-rewards h2 em{color:#896026}
+.pz-reward-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:10px}
+.pz-reward{background:#fffaf2;border:1px solid #e6d3b3;border-radius:16px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pz-reward-num{font-size:clamp(34px,3.4vw,48px);line-height:1;font-weight:600;letter-spacing:-.04em;color:#044F60;white-space:nowrap}
+.pz-reward h3{font-size:19px;line-height:1.25;color:#044F60;font-weight:600;letter-spacing:-.02em}
+.pz-reward p{font-size:14px;line-height:1.6;color:#5a4a33;margin:0}
+.pz-reward small{font-size:12.5px;color:#896026;margin-top:auto;padding-top:6px;line-height:1.5}
+.pz-stamps{display:flex;gap:6px;align-items:center}
+.pz-stamps i{width:22px;height:22px;border-radius:50%;border:1.5px solid #D4A35B;background:#044F60;display:block}
+.pz-stamps i.off{background:transparent;border-color:#cdb894}
+.pz-stamps i.gift{background:#D4A35B;border-color:#896026;width:26px;height:26px}
+.pz-rewards-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:#5a4a33}
+.pz-rewards-foot .pz-text-link{color:#044F60;border-color:#896026}
+.pz-live-offers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:8px}
+.pz-live-offer{border:1.5px dashed #D4A35B;border-radius:14px;padding:18px 20px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.pz-live-offer strong{font-size:22px;color:#044F60;letter-spacing:-.02em;font-weight:600}
+.pz-live-offer span{font-size:13px;color:#647577}
+.pz-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;margin-top:10px}
+.pz-rules div{border-top:2px solid #044F60;padding-top:14px}
+.pz-rules h3{font-size:17px;color:#044F60;margin-bottom:6px;font-weight:600;letter-spacing:-.01em}
+.pz-rules p{font-size:14px;color:#536b65;line-height:1.65;margin:0}
+.pz-save-box{margin-top:34px;background:#F5EBDC;border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;color:#30200B}
+.pz-save-box b{display:block;color:#044F60;font-size:17px;margin-bottom:4px}
+.pz-save-box span{font-size:13.5px;color:#5a4a33;line-height:1.55}
+@media(max-width:850px){.pz-reward-grid,.pz-save-box{grid-template-columns:minmax(0,1fr)}.pz-rules{grid-template-columns:minmax(0,1fr)}}

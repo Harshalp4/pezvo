@@ -12,7 +12,7 @@
 .pz-price-still-life img{object-fit:cover}
 .pz-price-shirt{left:2%;top:0;width:52%;height:90%;transform:rotate(-5deg);border-radius:95px 3px 3px 3px}
 .pz-price-shirt img{object-position:50% 25%}
-.pz-price-shirt>span{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.2em;color:#073d4b;background:#faf9f6eb;width:max-content;margin:auto;padding:7px 12px}
+.pz-price-shirt>span{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.2em;color:#044f60;background:#faf9f6eb;width:max-content;margin:auto;padding:7px 12px}
 .pz-price-silk{right:5%;top:4%;width:35%;height:48%;transform:rotate(7deg);border-radius:3px}
 .pz-price-shoes{right:0;bottom:0;width:40%;height:49%;transform:rotate(-4deg);border-radius:3px}
 .pz-price-still-caption{position:absolute;left:6%;bottom:-4px;font-family:Georgia,serif;font-size:16px;font-style:italic;color:#537a73}

@@ -16,16 +16,16 @@ export type Tone = { fg: string; accent: string; bg: string; ring: string };
 
 /** Keyed by service name. Blue ramp for garments, green for soft goods. */
 const SERVICE_TONES: Record<string, Tone> = {
-  "Dry Clean": { fg: "#073D4B", accent: "#147B80", bg: "#EFF7F6", ring: "#DCEEEF" },
-  "Steam Press": { fg: "#167482", accent: "#073D4B", bg: "#F2F6FF", ring: "#DCEEEF" },
-  "Home Linen": { fg: "#136B73", accent: "#073D4B", bg: "#F0F8F5", ring: "#DDF1EF" },
-  "Shoe Cleaning": { fg: "#0B5360", accent: "#55CBD0", bg: "#EEF0FF", ring: "#DCEEEF" },
+  "Dry Clean": { fg: "#044F60", accent: "#147B80", bg: "#EFF7F6", ring: "#DCEEEF" },
+  "Steam Press": { fg: "#167482", accent: "#044F60", bg: "#F2F6FF", ring: "#DCEEEF" },
+  "Home Linen": { fg: "#136B73", accent: "#044F60", bg: "#F0F8F5", ring: "#DDF1EF" },
+  "Shoe Cleaning": { fg: "#087083", accent: "#55CBD0", bg: "#EEF0FF", ring: "#DCEEEF" },
   "Leather Care": { fg: "#002E3C", accent: "#55CBD0", bg: "#DCEEEF", ring: "#A5DDE0" },
-  "Soft Toy Cleaning": { fg: "#249DA5", accent: "#073D4B", bg: "#F0F8F5", ring: "#DDF1EF" },
+  "Soft Toy Cleaning": { fg: "#249DA5", accent: "#044F60", bg: "#F0F8F5", ring: "#DDF1EF" },
   "Carpet & Sofa": { fg: "#063540", accent: "#147B80", bg: "#EEF0FF", ring: "#A5DDE0" },
 };
 
-const FALLBACK: Tone = { fg: "#073D4B", accent: "#147B80", bg: "#EFF7F6", ring: "#DCEEEF" };
+const FALLBACK: Tone = { fg: "#044F60", accent: "#147B80", bg: "#EFF7F6", ring: "#DCEEEF" };
 
 export const toneFor = (serviceName: string): Tone => SERVICE_TONES[serviceName] ?? FALLBACK;
 

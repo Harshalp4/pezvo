@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const questions = [
-  ["How is my pickup confirmed?", "Choose “Book a pickup” and share your contact details, care needs and preferred time. Our team gets in touch to confirm availability, the collection details and pricing. Submitting a request does not confirm a booking."],
+  ["How is my pickup confirmed?", "Book online at app.pezvo.in or in the Pezvo app: pick your services, a pickup time and your address, and the booking is confirmed on screen. Prefer to talk? Request a callback and our team will confirm availability, the collection details and pricing with you."],
   ["When will I know the final price?", "Our rate card gives you an item-by-item starting point. The final price depends on your garment and its care needs, and is confirmed before cleaning."],
   ["When will my garments come back?", "The delivery window depends on the service and the garments. Our team confirms the expected timing when arranging your pickup. Tell us about a special date or deadline so we can discuss what is possible."],
   ["Can you treat a delicate piece or a stubborn stain?", "Tell us about the fabric, care label, embellishments and any previous treatment. Our team assesses the garment and discusses suitable care and any limitations. Stain-removal results depend on the fabric and the stain."],

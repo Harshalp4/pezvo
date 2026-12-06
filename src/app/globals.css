@@ -5,11 +5,11 @@
 /* PEZVO CSS variables — ported from presso-web-kit/globals.tokens.css.
    Font variables (--font-display / --font-sans / --font-mono) are injected by next/font. */
 :root {
-  --blue-900:#002E3C; --blue-800:#063540; --blue-700:#073D4B; --blue-600:#0B5360;
+  --blue-900:#002E3C; --blue-800:#063540; --blue-700:#044F60; --blue-600:#087083;
   --blue-500:#167482; --blue-400:#31BAC3; --blue-200:#A5DDE0; --blue-100:#DCEEEF; --blue-50:#EFF7F6;
   --green-800:#095661; --green-700:#136B73; --green-600:#147B80; --green-500:#249DA5;
   --green-400:#55CBD0; --green-100:#DDF1EF; --green-50:#F0F8F5;
-  --ink:#073D4B; --ink-muted:#647577; --ink-dim:#65787A; --line:#DAE3E1; --line-soft:#E9EEEB;
+  --ink:#044F60; --ink-muted:#647577; --ink-dim:#65787A; --line:#DAE3E1; --line-soft:#E9EEEB;
   --bg:#FFFFFF; --bg-2:#F1F4F3; --lavender:#EFF5F3; --panel:#FFFFFF; --panel-2:#F8FAF9;
   --danger:#D64545;
   --radius-sm:4px; --radius:6px; --radius-lg:8px; --radius-pill:4px;
@@ -17,7 +17,7 @@
   --shadow:0 10px 30px rgba(11,64,158,.10);
   --shadow-lg:0 24px 60px rgba(11,64,158,.16);
   --glow-green:0 8px 26px rgba(53,165,37,.28);
-  --brand-gradient:linear-gradient(#073D4B,#073D4B);
+  --brand-gradient:linear-gradient(#044F60,#044F60);
   --fresh-wash:linear-gradient(180deg,#EFF7F6 0%,#FFFFFF 60%);
   --photo-darken:linear-gradient(180deg,rgba(6,42,107,0) 30%,rgba(6,42,107,.72) 100%);
 }

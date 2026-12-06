@@ -21,7 +21,7 @@ const REVALIDATE = 3600;
  */
 const TIMEOUT_MS = 12_000;
 
-async function get<T>(path: string, revalidate = REVALIDATE): Promise<T | null> {
+export async function get<T>(path: string, revalidate = REVALIDATE): Promise<T | null> {
   if (!BASE) return null;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);

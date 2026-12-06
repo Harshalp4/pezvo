@@ -13,5 +13,7 @@ export const site = {
   social: { instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "", facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "", linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "" },
   playStore: process.env.NEXT_PUBLIC_PLAY_STORE_URL || "/book-pickup", appStore: process.env.NEXT_PUBLIC_APP_STORE_URL || "/book-pickup",
 } as const;
+/** Customer web app, where bookings are placed. */
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.pezvo.in";
 export const whatsappLink = (message: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
-export const NAV_LINKS = [{ href: "/services", label: "Our services" }, { href: "/how-it-works", label: "How it works" }, { href: "/pricing", label: "Pricing" }, { href: "/about", label: "Our story" }, { href: "/contact", label: "Contact" }] as const;
+export const NAV_LINKS = [{ href: "/services", label: "Our services" }, { href: "/how-it-works", label: "How it works" }, { href: "/pricing", label: "Pricing" }, { href: "/offers", label: "Offers" }, { href: "/about", label: "Our story" }, { href: "/contact", label: "Contact" }] as const;

@@ -1,17 +1,110 @@
-/**
- * Content constants for the first-visit welcome celebration.
- * Mirrors the offer shown in the customer app's welcome popup.
- */
-export const WELCOME_OFFER = {
-  code: "WELCOME150",
-  amountOff: 150,
-  minOrder: 299,
-  headline: "Welcome to PEZVO",
-  sub: "Fresh Clothes. Happy You.",
-  get line() {
-    return `₹${this.amountOff} off your first pickup — min order ₹${this.minOrder}.`;
-  },
-} as const;
+import { get, getConfig } from "./api";
 
-/** localStorage key guarding the once-per-browser rule. */
-export const WELCOME_STORAGE_KEY = "presso_welcomed";
+export { APP_URL } from "./site";
+
+/**
+ * The always-on rewards, read from the same admin settings the app and the
+ * server use (GET /api/config). Defaults match the server's defaults.
+ */
+export type Rewards = {
+  welcomeAmount: number;
+  welcomeDays: number;
+  walletPercent: number;
+  walletMax: number;
+  freeOrderEnabled: boolean;
+  ordersNeeded: number;
+  stampMin: number;
+  windowDays: number;
+  freeOrderCap: number;
+  coinEarnPercent: number;
+  coinMaxPercent: number;
+  coinsPerRupee: number;
+  studentPercent: number;
+};
+
+const num = (cfg: Record<string, string>, key: string, fallback: number) => {
+  const v = Number(cfg[key]);
+  return Number.isFinite(v) && v >= 0 ? v : fallback;
+};
+
+export async function getRewards(): Promise<Rewards> {
+  const cfg = await getConfig();
+  return {
+    welcomeAmount: num(cfg, "welcome_wallet_amount", 300),
+    welcomeDays: num(cfg, "welcome_wallet_expiry_days", 90),
+    walletPercent: num(cfg, "wallet_max_percent_per_order", 20),
+    walletMax: num(cfg, "wallet_max_rupees_per_order", 75),
+    freeOrderEnabled: (cfg.loyalty_free_order_enabled ?? "true").trim().toLowerCase() !== "false",
+    ordersNeeded: Math.max(1, num(cfg, "loyalty_orders_needed", 5)),
+    stampMin: num(cfg, "loyalty_min_order_amount", 300),
+    windowDays: Math.max(1, num(cfg, "loyalty_window_days", 60)),
+    freeOrderCap: num(cfg, "loyalty_reward_cap", 300),
+    coinEarnPercent: num(cfg, "coin_earn_percent", 1),
+    coinMaxPercent: num(cfg, "max_coin_redemption_percent", 10),
+    coinsPerRupee: Math.max(1, num(cfg, "coins_per_rupee", 10)),
+    studentPercent: num(cfg, "student_discount_percent", 20),
+  };
+}
+
+export const ordinal = (n: number) => {
+  const t = n % 100;
+  if (t >= 11 && t <= 13) return `${n}th`;
+  return `${n}${({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th"}`;
+};
+
+/** A live coupon from the admin "Offer ribbons" (GET /api/offer-ribbons). */
+export type LiveOffer = {
+  id: string;
+  text: string;
+  code: string;
+  minOrderAmount: number | null;
+  maxDiscountAmount: number | null;
+  discountType: string | null;
+  discountValue: number | null;
+  endsAt: string | null;
+};
+
+type RibbonFeed = { serverNow: string; items: Array<Partial<LiveOffer> & { screens?: string[] }> };
+
+/**
+ * Coupons running right now, as a new visitor would see them in the app.
+ * Codes come and go with their admin dates, so nothing here is hard-coded and
+ * an expired code can't stay on the site. Short cache: offers change weekly.
+ */
+export async function getLiveOffers(): Promise<LiveOffer[]> {
+  const feed = await get<RibbonFeed>("/api/offer-ribbons", 600);
+  const seen = new Set<string>();
+  const out: LiveOffer[] = [];
+  for (const r of feed?.items ?? []) {
+    if (!r.code || !r.id || !r.text || seen.has(r.code)) continue;
+    seen.add(r.code);
+    out.push({
+      id: r.id, text: r.text, code: r.code,
+      minOrderAmount: r.minOrderAmount ?? null,
+      maxDiscountAmount: r.maxDiscountAmount ?? null,
+      discountType: r.discountType ?? null,
+      discountValue: r.discountValue ?? null,
+      endsAt: r.endsAt ?? null,
+    });
+  }
+  return out;
+}
+
+export function offerBadge(o: LiveOffer): string | null {
+  if (o.discountValue == null) return null;
+  if (o.discountType === "percent") {
+    return `${o.discountValue}% off${o.maxDiscountAmount ? ` up to ₹${o.maxDiscountAmount}` : ""}`;
+  }
+  if (o.discountType === "flat") return `₹${o.discountValue} off`;
+  return null;
+}
+
+export function offerTerms(o: LiveOffer): string {
+  const bits: string[] = [];
+  if (o.minOrderAmount) bits.push(`orders of ₹${o.minOrderAmount}+`);
+  if (o.endsAt) {
+    const d = new Date(o.endsAt);
+    if (!Number.isNaN(d.getTime())) bits.push(`till ${d.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" })}`);
+  }
+  return bits.join(" · ");
+}
