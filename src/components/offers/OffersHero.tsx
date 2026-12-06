@@ -1,13 +1,7 @@
 import "./offers.css";
 import { ArrowUpRight, Coins, Gift, Wallet } from "lucide-react";
 import { APP_URL, ordinal, offerTerms, type LiveOffer, type Rewards } from "@/lib/offers";
-
-function headline(o: LiveOffer): string | null {
-  if (o.discountValue == null) return null;
-  if (o.discountType === "percent") return `${o.discountValue}% OFF`;
-  if (o.discountType === "flat") return `₹${o.discountValue} OFF`;
-  return null;
-}
+import { OfferTicket, StampCard } from "./AppOffer";
 
 /**
  * Offers page opener: the headline and the three always-on rewards on the
@@ -46,37 +40,14 @@ export default function OffersHero({ offers, r }: { offers: LiveOffer[]; r: Rewa
           </div>
         </div>
 
-        <div className="pz-hero-visual" aria-hidden={!offer}>
-          {free && (
-            <div className="pz-mini-card">
-              <b>Every {nth} order free</b>
-              <span>3 of {r.ordersNeeded} stamps</span>
-              <div>
-                {Array.from({ length: r.ordersNeeded }, (_, i) => <i key={i} className={i < 3 ? "on" : ""} />)}
-                <i className="gift" />
-              </div>
-            </div>
-          )}
-          {offer ? (
-            <div className="pz-ticket" role="group" aria-label={`This week's coupon ${offer.code}: ${offer.text}`}>
-              <span className="pz-ticket-kicker">THIS WEEK&apos;S CODE</span>
-              <strong>{headline(offer) ?? offer.text}</strong>
-              <p>{offer.text}{offer.maxDiscountAmount && offer.discountType === "percent" ? ` · up to ₹${offer.maxDiscountAmount}` : ""}</p>
-              <div className="pz-ticket-cut" />
-              <div className="pz-ticket-foot">
-                <span className="pz-ticket-code">{offer.code}</span>
-                {offerTerms(offer) && <small>{offerTerms(offer)}</small>}
-              </div>
-            </div>
-          ) : (
-            <div className="pz-ticket">
-              <span className="pz-ticket-kicker">WHEN YOU JOIN</span>
-              <strong>₹{r.welcomeAmount}</strong>
-              <p>In your wallet, no code needed</p>
-              <div className="pz-ticket-cut" />
-              <div className="pz-ticket-foot"><small>Up to {r.walletPercent}% of each order · valid {r.welcomeDays} days</small></div>
-            </div>
-          )}
+        <div className="pz-hero-visual">
+          <div className="ao-stack">
+            <span className="ao-stack-caption">As you see it in the Pezvo app</span>
+            {offer ? <OfferTicket offer={offer} /> : (
+              <div className="ao-stamp-card"><b>₹{r.welcomeAmount} in your wallet</b><span>Added when you join · up to {r.walletPercent}% of each order · valid {r.welcomeDays} days</span></div>
+            )}
+            <StampCard r={r} note="Your stamp card on Home and Rewards" />
+          </div>
         </div>
       </div>
 

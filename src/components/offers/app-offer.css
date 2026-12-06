@@ -1,0 +1,47 @@
+/* Mirrors the customer app's offer widgets (offer_palette.dart). */
+.ao-ticket-wrap{width:100%;max-width:420px;filter:drop-shadow(0 6px 10px rgba(4,79,96,.18))}
+.ao-ticket{--notch:9px;--stub:32%;display:flex;width:100%;border-radius:16px;overflow:hidden;
+  -webkit-mask:radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ao-ticket-main{flex:0 0 calc(100% - var(--stub));min-width:0;background:linear-gradient(90deg,#C99446,#E6BF7E,#C99446);padding:16px 14px 16px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px;color:#30200B;border-right:1.5px dashed #C99446}
+.ao-ticket-main strong{font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ao-ticket-main span{font-size:13px;line-height:1.3;font-weight:600;color:rgba(48,32,11,.8)}
+.ao-ticket-main small{font-size:11.5px;color:rgba(48,32,11,.72);font-weight:600}
+.ao-ticket-stub{flex:1;min-width:0;background:#FFF8EC;color:#30200B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 8px;text-align:center}
+.ao-ticket-label{font-size:10px;letter-spacing:.14em;font-weight:700;color:rgba(48,32,11,.7)}
+.ao-ticket-stub b{font-size:15px;font-weight:800;letter-spacing:.04em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ao-ticket-stub a{margin-top:6px;min-height:44px;min-width:64px;display:inline-flex;align-items:center;justify-content:center;background:#044F60;color:#fff;border-radius:10px;padding:0 14px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.ao-ticket-stub a:hover{background:#087083;color:#fff}
+
+.ao-ribbon{position:relative;overflow:hidden;display:flex;align-items:center;border-radius:12px;min-height:44px;color:#30200B;background:#D4A35B}
+.ao-gold{background:linear-gradient(90deg,#C99446,#E6BF7E,#C99446)}
+.ao-teal{background:#044F60;color:#fff}
+.ao-cream{background:#F5EBDC;color:#5A3F17}
+.ao-ribbon-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 10px;color:inherit;font-size:13.5px;font-weight:600;line-height:1.35}
+.ao-ribbon-main:hover{color:inherit}
+.ao-ribbon-icon{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#044F60;color:#F2D9B0}
+.ao-teal .ao-ribbon-icon{background:#D4A35B;color:#044F60}
+.ao-cream .ao-ribbon-icon{background:#D4A35B;color:#30200B}
+.ao-ribbon-text{flex:1;min-width:0}
+.ao-ribbon-text b{letter-spacing:.04em;font-weight:800}
+.ao-pill{flex-shrink:0;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.07em;background:#30200B;color:#F7E3BF}
+.ao-teal .ao-pill{background:#F2D9B0;color:#044F60}
+.ao-cream .ao-pill{background:#5A3F17;color:#F5EBDC}
+.ao-ribbon-more{flex-shrink:0;min-height:44px;display:inline-flex;align-items:center;padding:0 14px 0 4px;font-size:12px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .ao-gold:after{content:"";position:absolute;top:0;bottom:0;width:22%;left:-30%;pointer-events:none;background:linear-gradient(90deg,#fff0,#ffffff59,#fff0);animation:ao-shine 4.2s infinite}
+}
+@keyframes ao-shine{0%{left:-30%}35%,100%{left:110%}}
+
+.ao-stamp-card{background:#fff;border:1px solid #E3E8E6;border-radius:16px;padding:14px 16px;color:#044F60;display:flex;flex-direction:column;max-width:420px;width:100%}
+.ao-stamp-card>b{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.ao-stamp-card>span{font-size:12.5px;color:#647577;margin-top:2px}
+.ao-stamps{display:flex;align-items:center;gap:6px;margin-top:12px}
+.ao-stamps i{width:30px;height:30px;border-radius:50%;border:1.5px solid #E3E8E6;display:grid;place-items:center;font-style:normal;font-size:12px;color:#647577}
+.ao-stamps i.on{background:#044F60;border-color:#D4A35B;color:#fff}
+.ao-stamps i.gift{width:34px;height:34px;background:#F5EBDC;border-color:#D4A35B;color:#5A3F17}
+.ao-stamp-card small{font-size:11.5px;color:#896026;margin-top:10px}
+
+/* Phone-style stack used on the website */
+.ao-stack{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px}
+.ao-stack-caption{font-size:11px;letter-spacing:.14em;font-weight:600;color:#647577;text-transform:uppercase}

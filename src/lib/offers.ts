@@ -62,6 +62,11 @@ export type LiveOffer = {
   discountType: string | null;
   discountValue: number | null;
   endsAt: string | null;
+  /** Same look fields the app reads (admin → Offer ribbons). */
+  style: "gold" | "teal" | "cream";
+  homeStyle: "ribbon" | "ticket";
+  ticketTitle: string | null;
+  ticketSubtitle: string | null;
 };
 
 type RibbonFeed = { serverNow: string; items: Array<Partial<LiveOffer> & { screens?: string[] }> };
@@ -85,6 +90,10 @@ export async function getLiveOffers(): Promise<LiveOffer[]> {
       discountType: r.discountType ?? null,
       discountValue: r.discountValue ?? null,
       endsAt: r.endsAt ?? null,
+      style: r.style === "teal" || r.style === "cream" ? r.style : "gold",
+      homeStyle: r.homeStyle === "ticket" ? "ticket" : "ribbon",
+      ticketTitle: r.ticketTitle ?? null,
+      ticketSubtitle: r.ticketSubtitle ?? null,
     });
   }
   return out;

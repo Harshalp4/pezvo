@@ -1,5 +1,6 @@
 import "./offers.css";
 import { APP_URL, ordinal, type Rewards } from "@/lib/offers";
+import { StampCard } from "./AppOffer";
 
 /**
  * The loyalty stamp card in full: the punch card, one sample customer's
@@ -44,15 +45,7 @@ export default function LoyaltySection({ r }: { r: Rewards }) {
             </p>
             <a className="pz-button" href={APP_URL}>Start your card</a>
           </div>
-          <div className="pz-punch" aria-label={`Stamp card example: 3 of ${n} stamps`}>
-            <h3>Every {nth} order free</h3>
-            <p>{n - 3} more orders of ₹{r.stampMin}+ for a free order · first stamp lasts 41 more days</p>
-            <div className="pz-holes" style={{ gridTemplateColumns: `repeat(${n + 1},minmax(0,1fr))` }}>
-              {Array.from({ length: n }, (_, i) => <span key={i} className={i < 3 ? "on" : ""}>{i < 3 ? "✓" : i + 1}</span>)}
-              <span className="gift">FREE<br />₹{r.freeOrderCap}</span>
-            </div>
-            <small>What you see on Home and Rewards in the app</small>
-          </div>
+          <StampCard r={r} note="What you see on Home and Rewards in the app" />
         </div>
 
         <h3 className="pz-loyalty-sub">A sample customer&apos;s {r.windowDays} days</h3>

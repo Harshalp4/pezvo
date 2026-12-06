@@ -6,12 +6,16 @@ import { Introduction, SignatureServices, Closing } from "@/components/pezvo/Sec
 import CareJourney from "@/components/pezvo/CareJourney";
 import CareStory from "@/components/pezvo/CareStory";
 import RewardsSection from "@/components/offers/RewardsSection";
+import { OfferRibbon } from "@/components/offers/AppOffer";
+import { getLiveOffers } from "@/lib/offers";
+import "@/components/offers/offers.css";
 import PincodeCheck from "@/components/home/PincodeCheck";
 import { getServices, getZones, getTestimonials, fromPrice } from "@/lib/api";
 export const revalidate=3600;
-export default async function Home(){const [{services,live},{zones},reviews]=await Promise.all([getServices(),getZones(),getTestimonials()]);return <>
+export default async function Home(){const [{services,live},{zones},reviews,offers]=await Promise.all([getServices(),getZones(),getTestimonials(),getLiveOffers()]);return <>
 <CinematicHero/>
 <div className="pz-promise-strip"><span>Considered garment care</span><i><BrandDrop /></i><span>Pickup at your doorstep</span><i><BrandDrop /></i><span>Priced by the piece</span><i><BrandDrop /></i><span>Freshness, Delivered.</span></div>
+{offers.length>0&&<div className="pz-container pz-home-offer"><OfferRibbon offers={offers}/></div>}
 <Introduction/><SignatureServices services={services}/><CareJourney/><CareStory/><RewardsSection/>
 <section className="pz-section pz-pricing-preview"><div className="pz-container"><div className="pz-section-heading"><div><p className="pz-eyebrow">GOOD CARE. CLEAR PRICES.</p><h2>A little luxury.<br/><em>Without the guesswork.</em></h2></div><div><p>Know what you’re paying for.<br/>Final prices confirmed before cleaning.</p><Link className="pz-text-link" href="/pricing">See the complete rate card <ArrowUpRight size={17}/></Link></div></div><div className="pz-price-list">{services.slice(0,3).map((s,i)=><Link href={`/pricing?service=${encodeURIComponent(s.name)}`} key={s.id}><span className="pz-price-index">0{i+1}</span><h3>{s.name}</h3><span>from <b>₹{fromPrice(s)}</b> / piece</span><ArrowUpRight size={25}/></Link>)}</div>{!live&&<p className="pz-note">Indicative prices from the existing rate card. Please confirm current pricing with our team.</p>}</div></section>
 {reviews.length>0&&<section className="pz-section"><div className="pz-container"><p className="pz-eyebrow">FROM OUR CUSTOMERS</p><h2>Care that people<br/><em>come back for.</em></h2><div className="pz-reviews">{reviews.slice(0,3).map((r,i)=><blockquote key={i}><p>“{r.quote}”</p><cite>{r.author}</cite></blockquote>)}</div></div></section>}
