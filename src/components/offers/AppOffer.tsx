@@ -1,6 +1,7 @@
 import "./app-offer.css";
 import Link from "next/link";
-import { ArrowRight, Check, Gift, GraduationCap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Gift } from "lucide-react";
+import BrandDrop from "@/components/pezvo/BrandDrop";
 import { APP_URL, offerTerms, ordinal, type LiveOffer, type Rewards } from "@/lib/offers";
 
 /*
@@ -78,30 +79,51 @@ export function StampCard({ r, count = 3, note }: { r: Rewards; count?: number; 
   );
 }
 
+/** The big number of an offer for the hero, e.g. "20%" or "₹100". */
+function heroNumber(o: LiveOffer): { num: string; rest: string } {
+  if (o.discountType === "percent" && o.discountValue != null) return { num: `${o.discountValue}%`, rest: "off" };
+  if (o.discountType === "flat" && o.discountValue != null) return { num: `₹${o.discountValue}`, rest: "off" };
+  return { num: title(o), rest: "" };
+}
+
 /**
- * Offers on the Home hero: this week's ticket and the student discount, on
- * the empty right side of the film (desktop), or one gold pill (phones).
+ * Offers on the Home hero, styled like the film itself: frosted dark glass,
+ * gold hairlines, the hero's serif italic and letter-spaced captions.
+ * Desktop: a quiet panel on the right. Phones: one glass pill.
  */
 export function HeroOffers({ offers, r }: { offers: LiveOffer[]; r: Rewards }) {
   const o = offers[0];
   const student = r.studentPercent > 0;
   if (!o && !student) return null;
+  const n = o ? heroNumber(o) : null;
+  const terms = o ? offerTerms(o) : "";
   return (
     <>
-      <div className="pz-hero-offers">
-        {o && <OfferTicket offer={o} />}
+      <aside className="pz-hero-offers" aria-label="Offers">
+        <p className="pz-ho-kicker"><BrandDrop /> OFFERS · THIS WEEK</p>
+        {o && n && (
+          <div className="pz-ho-main">
+            <p className="pz-ho-big"><em>{n.num}</em> {n.rest}</p>
+            <p className="pz-ho-sub">{o.ticketSubtitle ?? o.text}</p>
+            <div className="pz-ho-code">
+              <span className="pz-ho-chip">{o.code}</span>
+              <a href={APP_URL} className="pz-ho-claim">Claim <ArrowUpRight size={14} /></a>
+            </div>
+            {terms && <p className="pz-ho-terms">{terms}</p>}
+          </div>
+        )}
         {student && (
-          <a className="pz-hero-student" href={APP_URL} aria-label={`Students: ${r.studentPercent}% off every order. Verify your college ID once in the Pezvo app`}>
-            <span className="pz-student-badge"><GraduationCap size={13} aria-hidden="true" /> STUDENT</span>
-            <span className="pz-hs-text"><b>{r.studentPercent}% off every order</b>Verify college ID once in the app</span>
-            <ArrowRight size={16} aria-hidden="true" />
+          <a className="pz-ho-row" href={APP_URL} aria-label={`Students: ${r.studentPercent}% off every order. Verify your college ID once in the Pezvo app`}>
+            <span className="pz-ho-label">STUDENTS</span>
+            <span className="pz-ho-row-text"><em>{r.studentPercent}%</em> off every order</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         )}
-        <Link className="pz-hero-offers-all" href="/offers">See all offers</Link>
-      </div>
+        <Link className="pz-ho-all" href="/offers">All offers &amp; rewards <ArrowRight size={13} /></Link>
+      </aside>
       <Link className="pz-hero-offer-pill" href="/offers">
-        <Gift size={14} aria-hidden="true" />
-        {o ? `${title(o)} · ${o.code}` : `Students ${r.studentPercent}% off`}
+        <BrandDrop />
+        {o ? <><em>{n!.num}</em>&nbsp;{n!.rest} · {o.code}</> : <>Students <em>{r.studentPercent}%</em>&nbsp;off</>}
       </Link>
     </>
   );

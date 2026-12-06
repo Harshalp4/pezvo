@@ -116,22 +116,34 @@
 @media(max-width:850px){.pz-reward-grid.four{grid-template-columns:minmax(0,1fr)}}
 .pz-student-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:#E3F2EA;color:#0B5A33;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;letter-spacing:.06em}
 .pz-reward a.pz-student-link{color:#0B5A33;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-/* Home hero offers: floats on the empty right side; never moves the hero copy. */
-.pz-hero-offers{position:absolute;z-index:3;right:5.5%;top:50%;transform:translateY(-58%);width:380px;display:flex;flex-direction:column;gap:10px}
-.pz-hero-offers .ao-ticket-wrap{max-width:none}
-.pz-hero-offers .ao-ticket-main strong{font-size:26px}
-.pz-hero-student{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.94);color:#044F60;border-radius:14px;padding:12px 14px;min-height:44px}
-.pz-hero-student:hover{color:#044F60;background:#fff}
-.pz-hero-student .pz-student-badge{flex-shrink:0}
-.pz-hero-student>.pz-hs-text{flex:1;display:flex;flex-direction:column;font-size:11.5px;line-height:1.35;color:#647577}
-.pz-hero-student b{font-size:14.5px;color:#044F60}
-.pz-hero-student svg{flex-shrink:0;color:#0B5A33}
-.pz-hero-offers-all{align-self:flex-end;font-size:12px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
-.pz-hero-offers-all:hover{color:#F2D9B0}
+/* Home hero offers: glass panel in the film's own language. */
+.pz-hero-offers{position:absolute;z-index:3;right:5.5%;bottom:190px;width:300px;padding:22px 24px 16px;border-radius:7px;color:#fff;
+  background:linear-gradient(160deg,rgba(6,30,36,.62),rgba(6,30,36,.38));border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);
+  animation:pz-fade .9s .3s ease both}
+.pz-hero-offers:before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:linear-gradient(90deg,transparent,#D4A35B,transparent)}
+.pz-ho-kicker{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.2em;color:#e6e9e7;margin:0 0 14px}
+.pz-ho-kicker svg{width:14px;height:14px;color:#D4A35B}
+.pz-ho-big{margin:0;font-size:15px;letter-spacing:.02em;color:#e6e9e7}
+.pz-ho-big em{font-size:58px;line-height:1;color:#F2D9B0;margin-right:4px}
+.pz-ho-sub{margin:6px 0 14px;font-size:13px;line-height:1.5;color:#d5e1e0}
+.pz-ho-code{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pz-ho-chip{border:1px dashed rgba(212,163,91,.8);color:#F2D9B0;border-radius:4px;padding:7px 12px;font-size:11px;letter-spacing:.2em;font-weight:600}
+.pz-ho-claim{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;font-weight:600;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:5px}
+.pz-ho-claim:hover{color:#F2D9B0;text-decoration-color:#F2D9B0}
+.pz-ho-terms{margin:4px 0 0;font-size:10.5px;letter-spacing:.04em;color:#a9bfbe}
+.pz-ho-row{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);color:#fff}
+.pz-ho-row:hover{color:#F2D9B0}
+.pz-ho-label{font-size:9px;letter-spacing:.2em;color:#a9bfbe;width:72px;flex-shrink:0}
+.pz-ho-row-text{flex:1;font-size:13px}
+.pz-ho-row-text em{font-size:22px;color:#F2D9B0;margin-right:2px}
+.pz-ho-all{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#cfdcdb}
+.pz-ho-all:hover{color:#fff}
 .pz-hero-offer-pill{display:none}
 @media(max-width:1000px){.pz-hero-offers{display:none}
-.pz-hero-offer-pill{display:inline-flex;position:absolute;z-index:3;right:24px;top:14px;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;background:linear-gradient(90deg,#C99446,#E6BF7E,#C99446);color:#30200B;font-size:11px;font-weight:800;letter-spacing:.04em}
-.pz-hero-offer-pill:hover{color:#30200B}}
+.pz-hero-offer-pill{display:inline-flex;position:absolute;z-index:3;right:24px;top:14px;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;color:#fff;font-size:11px;letter-spacing:.06em;
+  background:rgba(6,30,36,.5);border:1px solid rgba(212,163,91,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pz-hero-offer-pill svg{width:13px;height:13px;color:#D4A35B}
+.pz-hero-offer-pill em{font-size:15px;color:#F2D9B0}
+.pz-hero-offer-pill:hover{color:#fff}}
 @media(min-width:1001px){.pz-home-offer{display:none}}
-.pz-hero-offers .ao-ticket{--stub:36%}
-.pz-hero-offers .ao-ticket-stub b{font-size:13px;letter-spacing:.02em}
