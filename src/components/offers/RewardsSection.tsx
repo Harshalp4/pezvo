@@ -41,7 +41,7 @@ export default async function RewardsSection() {
               <p>
                 Place {r.ordersNeeded} orders of ₹{r.stampMin}+ within {r.windowDays} days and the next one is on us, up to ₹{r.freeOrderCap}.
               </p>
-              <small>Track your stamps in the Pezvo app</small>
+              <small>Track your stamps in the Pezvo app · <Link href="/offers#free-order">How it works</Link></small>
             </div>
           )}
           <div className="pz-reward">

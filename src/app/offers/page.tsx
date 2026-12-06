@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import { Closing } from "@/components/pezvo/Sections";
 import RewardsSection from "@/components/offers/RewardsSection";
+import LoyaltySection from "@/components/offers/LoyaltySection";
+import HowItFits from "@/components/offers/HowItFits";
 import "@/components/offers/offers.css";
 import { APP_URL, getLiveOffers, getRewards, offerBadge, offerTerms, ordinal } from "@/lib/offers";
 
 export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Offers & rewards",
-  description: "₹300 welcome wallet, every 6th order free, coins on every order and this week's PEZVO coupon. How each offer works, in plain words.",
+  description: "PEZVO loyalty: every 6th order free, ₹300 welcome wallet, coins on every order and this week's coupon. How each offer works, in plain words.",
   alternates: { canonical: "/offers" },
 };
 
@@ -20,8 +22,7 @@ export default async function Offers() {
     ["Wallet limit", `Up to ${r.walletPercent}% of an order${r.walletMax > 0 ? `, never more than ₹${r.walletMax}` : ""}, so the ₹${r.welcomeAmount} lasts several orders. Welcome money is valid for ${r.welcomeDays} days.`],
     ["Coins add to anything", `${r.coinsPerRupee} coins = ₹1, up to ${r.coinMaxPercent}% of a bill. You earn ${r.coinEarnPercent}% of what you pay, after delivery.`],
     ["Minimum order", `A coupon's minimum is checked on your items total, before any discount.`],
-    ["Free order", `${r.ordersNeeded} delivered orders of ₹${r.stampMin}+ within ${r.windowDays} days earn the ${ordinal(r.ordersNeeded + 1)} free, up to ₹${r.freeOrderCap}. Stamps older than ${r.windowDays} days drop off one at a time.`],
-  ];
+      ];
   return <>
     <PageHeader kicker="OFFERS & REWARDS" lead="Good care." accent="Even better value." sub="Everything you can save with PEZVO, and how each offer works." />
     <section className="pz-section">
@@ -45,6 +46,8 @@ export default async function Offers() {
       </div>
     </section>
     <RewardsSection />
+    <LoyaltySection r={r} />
+    <HowItFits r={r} />
     <section className="pz-section">
       <div className="pz-container">
         <p className="pz-eyebrow">THE SMALL PRINT, MADE SIMPLE</p>
