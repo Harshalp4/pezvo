@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { APP_URL, getLiveOffers, getRewards, offerTerms, ordinal } from "@/lib/offers";
 
 /** The three always-on rewards, with numbers from the admin settings. */
-export default async function RewardsSection() {
+export default async function RewardsSection({ showWeekOffer = true }: { showWeekOffer?: boolean } = {}) {
   const [r, offers] = await Promise.all([getRewards(), getLiveOffers()]);
   const offer = offers[0];
   return (
@@ -12,7 +12,7 @@ export default async function RewardsSection() {
       <div className="pz-container">
         <p className="pz-eyebrow">REWARDS THAT ADD UP</p>
         <h2>Fresh clothes.<br /><em>Smaller bills.</em></h2>
-        {offer && (
+        {showWeekOffer && offer && (
           <div className="pz-week-offer" role="region" aria-label="This week's offer">
             <span>This week: {offer.text}{offerTerms(offer) ? ` · ${offerTerms(offer)}` : ""}</span>
             <span className="pz-offer-code">{offer.code}</span>

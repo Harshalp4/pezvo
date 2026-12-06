@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/ui/PageHeader";
+import OffersHero from "@/components/offers/OffersHero";
 import { Closing } from "@/components/pezvo/Sections";
 import RewardsSection from "@/components/offers/RewardsSection";
 import LoyaltySection from "@/components/offers/LoyaltySection";
 import HowItFits from "@/components/offers/HowItFits";
 import "@/components/offers/offers.css";
-import { APP_URL, getLiveOffers, getRewards, offerBadge, offerTerms, ordinal } from "@/lib/offers";
+import { getLiveOffers, getRewards } from "@/lib/offers";
 
 export const revalidate = 600;
 export const metadata: Metadata = {
@@ -22,30 +22,10 @@ export default async function Offers() {
     ["Wallet limit", `Up to ${r.walletPercent}% of an order${r.walletMax > 0 ? `, never more than ₹${r.walletMax}` : ""}, so the ₹${r.welcomeAmount} lasts several orders. Welcome money is valid for ${r.welcomeDays} days.`],
     ["Coins add to anything", `${r.coinsPerRupee} coins = ₹1, up to ${r.coinMaxPercent}% of a bill. You earn ${r.coinEarnPercent}% of what you pay, after delivery.`],
     ["Minimum order", `A coupon's minimum is checked on your items total, before any discount.`],
-      ];
+  ];
   return <>
-    <PageHeader kicker="OFFERS & REWARDS" lead="Good care." accent="Even better value." sub="Everything you can save with PEZVO, and how each offer works." />
-    <section className="pz-section">
-      <div className="pz-container">
-        <p className="pz-eyebrow">RUNNING NOW</p>
-        {offers.length > 0 ? (
-          <div className="pz-live-offers">
-            {offers.map(o => (
-              <div className="pz-live-offer" key={o.id}>
-                <strong>{offerBadge(o) ?? o.text}</strong>
-                <span>{o.text}</span>
-                <span className="pz-offer-code" style={{ alignSelf: "flex-start" }}>{o.code}</span>
-                {offerTerms(o) && <span>{offerTerms(o)}</span>}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p>No coupon is running this week. Your welcome wallet, coins and the free {ordinal(r.ordersNeeded + 1)} order always apply.</p>
-        )}
-        <p className="pz-note">Apply a code at checkout in the Pezvo app or at <a href={APP_URL}>app.pezvo.in</a>. Each code works once per customer unless it says otherwise.</p>
-      </div>
-    </section>
-    <RewardsSection />
+    <OffersHero offers={offers} r={r} />
+    <RewardsSection showWeekOffer={false} />
     <LoyaltySection r={r} />
     <HowItFits r={r} />
     <section className="pz-section">
