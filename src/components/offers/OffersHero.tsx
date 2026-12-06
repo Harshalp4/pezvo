@@ -1,7 +1,13 @@
 import "./offers.css";
-import { ArrowUpRight, Coins, Gift, Wallet } from "lucide-react";
+import { ArrowUpRight, Coins, Gift, GraduationCap, Wallet } from "lucide-react";
 import { APP_URL, ordinal, offerTerms, type LiveOffer, type Rewards } from "@/lib/offers";
-import { OfferTicket, StampCard } from "./AppOffer";
+
+function headline(o: LiveOffer): string | null {
+  if (o.discountValue == null) return null;
+  if (o.discountType === "percent") return `${o.discountValue}% OFF`;
+  if (o.discountType === "flat") return `₹${o.discountValue} OFF`;
+  return null;
+}
 
 /**
  * Offers page opener: the headline and the three always-on rewards on the
@@ -16,6 +22,7 @@ export default function OffersHero({ offers, r }: { offers: LiveOffer[]; r: Rewa
     r.welcomeAmount > 0 && { icon: Wallet, big: `₹${r.welcomeAmount}`, small: "welcome wallet" },
     free && { icon: Gift, big: `Every ${nth}`, small: "order free" },
     { icon: Coins, big: `${r.coinEarnPercent}%`, small: "back as coins" },
+    r.studentPercent > 0 && { icon: GraduationCap, big: `${r.studentPercent}% off`, small: "for students" },
   ].filter(Boolean) as { icon: typeof Wallet; big: string; small: string }[];
   const more = offers.slice(1);
 
@@ -26,7 +33,7 @@ export default function OffersHero({ offers, r }: { offers: LiveOffer[]; r: Rewa
           <p className="pz-eyebrow">OFFERS &amp; REWARDS</p>
           <h1>Good care.<br /><em>Even better value.</em></h1>
           <p className="pz-page-lede">
-            Money in your wallet when you join, a free order for regulars, and coins back on every bill.
+            Money in your wallet when you join, a free order for regulars, coins back on every bill and a student discount.
             Here is everything you can save with PEZVO, and how each offer works.
           </p>
           <ul className="pz-hero-chips">
@@ -40,14 +47,37 @@ export default function OffersHero({ offers, r }: { offers: LiveOffer[]; r: Rewa
           </div>
         </div>
 
-        <div className="pz-hero-visual">
-          <div className="ao-stack">
-            <span className="ao-stack-caption">As you see it in the Pezvo app</span>
-            {offer ? <OfferTicket offer={offer} /> : (
-              <div className="ao-stamp-card"><b>₹{r.welcomeAmount} in your wallet</b><span>Added when you join · up to {r.walletPercent}% of each order · valid {r.welcomeDays} days</span></div>
-            )}
-            <StampCard r={r} note="Your stamp card on Home and Rewards" />
-          </div>
+        <div className="pz-hero-visual" aria-hidden={!offer}>
+          {free && (
+            <div className="pz-mini-card">
+              <b>Every {nth} order free</b>
+              <span>3 of {r.ordersNeeded} stamps</span>
+              <div>
+                {Array.from({ length: r.ordersNeeded }, (_, i) => <i key={i} className={i < 3 ? "on" : ""} />)}
+                <i className="gift" />
+              </div>
+            </div>
+          )}
+          {offer ? (
+            <div className="pz-ticket" role="group" aria-label={`This week's coupon ${offer.code}: ${offer.text}`}>
+              <span className="pz-ticket-kicker">THIS WEEK&apos;S CODE</span>
+              <strong>{headline(offer) ?? offer.text}</strong>
+              <p>{offer.text}{offer.maxDiscountAmount && offer.discountType === "percent" ? ` · up to ₹${offer.maxDiscountAmount}` : ""}</p>
+              <div className="pz-ticket-cut" />
+              <div className="pz-ticket-foot">
+                <span className="pz-ticket-code">{offer.code}</span>
+                {offerTerms(offer) && <small>{offerTerms(offer)}</small>}
+              </div>
+            </div>
+          ) : (
+            <div className="pz-ticket">
+              <span className="pz-ticket-kicker">WHEN YOU JOIN</span>
+              <strong>₹{r.welcomeAmount}</strong>
+              <p>In your wallet, no code needed</p>
+              <div className="pz-ticket-cut" />
+              <div className="pz-ticket-foot"><small>Up to {r.walletPercent}% of each order · valid {r.welcomeDays} days</small></div>
+            </div>
+          )}
         </div>
       </div>
 

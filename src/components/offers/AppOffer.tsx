@@ -1,6 +1,6 @@
 import "./app-offer.css";
 import Link from "next/link";
-import { Check, Gift } from "lucide-react";
+import { ArrowRight, Check, Gift, GraduationCap } from "lucide-react";
 import { APP_URL, offerTerms, ordinal, type LiveOffer, type Rewards } from "@/lib/offers";
 
 /*
@@ -75,5 +75,34 @@ export function StampCard({ r, count = 3, note }: { r: Rewards; count?: number; 
       </div>
       {note && <small>{note}</small>}
     </div>
+  );
+}
+
+/**
+ * Offers on the Home hero: this week's ticket and the student discount, on
+ * the empty right side of the film (desktop), or one gold pill (phones).
+ */
+export function HeroOffers({ offers, r }: { offers: LiveOffer[]; r: Rewards }) {
+  const o = offers[0];
+  const student = r.studentPercent > 0;
+  if (!o && !student) return null;
+  return (
+    <>
+      <div className="pz-hero-offers">
+        {o && <OfferTicket offer={o} />}
+        {student && (
+          <a className="pz-hero-student" href={APP_URL} aria-label={`Students: ${r.studentPercent}% off every order. Verify your college ID once in the Pezvo app`}>
+            <span className="pz-student-badge"><GraduationCap size={13} aria-hidden="true" /> STUDENT</span>
+            <span className="pz-hs-text"><b>{r.studentPercent}% off every order</b>Verify college ID once in the app</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        )}
+        <Link className="pz-hero-offers-all" href="/offers">See all offers</Link>
+      </div>
+      <Link className="pz-hero-offer-pill" href="/offers">
+        <Gift size={14} aria-hidden="true" />
+        {o ? `${title(o)} · ${o.code}` : `Students ${r.studentPercent}% off`}
+      </Link>
+    </>
   );
 }

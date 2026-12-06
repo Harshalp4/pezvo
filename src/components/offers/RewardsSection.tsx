@@ -1,6 +1,6 @@
 import "./offers.css";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { APP_URL, getLiveOffers, getRewards, ordinal } from "@/lib/offers";
 import { OfferTicket } from "./AppOffer";
 
@@ -18,7 +18,7 @@ export default async function RewardsSection({ showWeekOffer = true }: { showWee
           </div>
           {showWeekOffer && offer && <OfferTicket offer={offer} />}
         </div>
-        <div className="pz-reward-grid">
+        <div className={`pz-reward-grid${r.studentPercent > 0 ? " four" : ""}`}>
           {r.welcomeAmount > 0 && (
             <div className="pz-reward">
               <span className="pz-reward-num">₹{r.welcomeAmount}</span>
@@ -49,8 +49,17 @@ export default async function RewardsSection({ showWeekOffer = true }: { showWee
             <p>
               {r.coinsPerRupee} coins = ₹1. Use them on any order, up to {r.coinMaxPercent}% of the bill, even with a coupon.
             </p>
-            <small>Students get {r.studentPercent}% off, too</small>
+            <small>Earned after delivery</small>
           </div>
+          {r.studentPercent > 0 && (
+            <div className="pz-reward">
+              <span className="pz-student-badge"><GraduationCap size={13} aria-hidden="true" /> STUDENT</span>
+              <span className="pz-reward-num">{r.studentPercent}%</span>
+              <h3>Off every order for students</h3>
+              <p>Verify your college ID once in the app and the discount applies to every order. It counts as that order&apos;s offer.</p>
+              <small><a className="pz-student-link" href={APP_URL}>Verify in the app</a></small>
+            </div>
+          )}
         </div>
         <div className="pz-rewards-foot">
           <span>One offer per order: a coupon, the wallet or the student discount. Coins add to any of them.</span>

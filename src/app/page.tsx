@@ -6,14 +6,14 @@ import { Introduction, SignatureServices, Closing } from "@/components/pezvo/Sec
 import CareJourney from "@/components/pezvo/CareJourney";
 import CareStory from "@/components/pezvo/CareStory";
 import RewardsSection from "@/components/offers/RewardsSection";
-import { OfferRibbon } from "@/components/offers/AppOffer";
-import { getLiveOffers } from "@/lib/offers";
+import { HeroOffers, OfferRibbon } from "@/components/offers/AppOffer";
+import { getLiveOffers, getRewards } from "@/lib/offers";
 import "@/components/offers/offers.css";
 import PincodeCheck from "@/components/home/PincodeCheck";
 import { getServices, getZones, getTestimonials, fromPrice } from "@/lib/api";
 export const revalidate=3600;
-export default async function Home(){const [{services,live},{zones},reviews,offers]=await Promise.all([getServices(),getZones(),getTestimonials(),getLiveOffers()]);return <>
-<CinematicHero/>
+export default async function Home(){const [{services,live},{zones},reviews,offers,rewards]=await Promise.all([getServices(),getZones(),getTestimonials(),getLiveOffers(),getRewards()]);return <>
+<CinematicHero extra={<HeroOffers offers={offers} r={rewards}/>}/>
 <div className="pz-promise-strip"><span>Considered garment care</span><i><BrandDrop /></i><span>Pickup at your doorstep</span><i><BrandDrop /></i><span>Priced by the piece</span><i><BrandDrop /></i><span>Freshness, Delivered.</span></div>
 {offers.length>0&&<div className="pz-container pz-home-offer"><OfferRibbon offers={offers}/></div>}
 <Introduction/><SignatureServices services={services}/><CareJourney/><CareStory/><RewardsSection/>

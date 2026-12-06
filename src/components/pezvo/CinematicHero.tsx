@@ -7,7 +7,7 @@ import { type CSSProperties, useCallback, useEffect, useRef, useState } from "re
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { HERO_SCENES } from "@/lib/hero-scenes";
 import Action from "./Action";
-export default function CinematicHero() {
+export default function CinematicHero({ extra }: { extra?: React.ReactNode } = {}) {
   const [active,setActive]=useState(0),[paused,setPaused]=useState(false),[hover,setHover]=useState(false),[focused,setFocused]=useState(false);
   const [visible,setVisible]=useState(false),[hidden,setHidden]=useState(false),[reduce,setReduce]=useState(true),[blocked,setBlocked]=useState(false);
   const [progress,setProgress]=useState(0);
@@ -52,6 +52,7 @@ export default function CinematicHero() {
     </div>)}
     <div className="pz-hero-shade"/>
     <div className="pz-hero-top"><span>PREMIUM LAUNDRY & DRY CLEANING</span><span className="pz-hero-place"><i/> NAVI MUMBAI</span></div>
+    {extra}
     <div className="pz-hero-copy" key={active} aria-live={!rotating?"polite":"off"}>
       <p className="pz-eyebrow">{scene.eyebrow}</p>
       <h1><span>{scene.headline}</span><em>{scene.accent}</em></h1>
