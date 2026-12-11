@@ -3,24 +3,8 @@ import Link from "next/link";
 import BrandLogo from "@/components/pezvo/BrandLogo";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { APP_URL, NAV_LINKS } from "@/lib/site";
-import { useCallbackModal } from "../CallbackProvider";
-export default function Header() {
-  const pathname = usePathname();
-  const [expanded, setExpanded] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const { open } = useCallbackModal();
-  useEffect(() => { setExpanded(false); }, [pathname]);
-  useEffect(() => {
-    if (!expanded) return;
-    function key(e: KeyboardEvent) { if (e.key === "Escape") { setExpanded(false); trigger.current?.focus(); } }
-    document.addEventListener("keydown", key); return () => document.removeEventListener("keydown", key);
-  }, [expanded]);
-  return <header className="pz-header"><div className="pz-header-inner">
-    <Link href="/" aria-label="PEZVO home" className="pz-logo"><BrandLogo priority /></Link>
-    <nav aria-label="Main navigation" className="pz-desktop-nav">{NAV_LINKS.map(link => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined}>{link.label}</Link>)}</nav>
-    <a className="pz-button pz-header-book" href={APP_URL}>Book a pickup <ArrowUpRight size={17} /></a>
-    <button ref={trigger} className="pz-menu-toggle" aria-label={expanded ? "Close menu" : "Open menu"} aria-controls="mobile-menu" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? <X /> : <Menu />}</button>
-  </div>{expanded && <nav id="mobile-menu" className="pz-mobile-nav" aria-label="Mobile navigation"><Link href="/" onClick={() => setExpanded(false)}>Home</Link>{NAV_LINKS.map(l => <Link href={l.href} key={l.href} onClick={() => setExpanded(false)}>{l.label}<ArrowUpRight size={18} /></Link>)}<a className="pz-button" href={APP_URL}>Book a pickup <ArrowUpRight size={18}/></a><button className="pz-text-link" onClick={() => { setExpanded(false); open({ source: "mobile-menu" }); }}>Prefer a call? Request a callback</button></nav>}</header>;
-}
+import { ChevronDown, Menu, X, MapPin, Phone } from "lucide-react";
+import { APP_URL, site } from "@/lib/site";
+import { CARE_SERVICES } from "@/lib/care-services";
+const links=[{href:"/pricing",label:"Pricing"},{href:"/how-it-works",label:"How it works"},{href:"/stores",label:"Our store"},{href:"/about",label:"About us"},{href:"/app",label:"Get the app"},{href:"/contact",label:"Contact"}];
+export default function Header(){const path=usePathname();const [expanded,setExpanded]=useState(false);const trigger=useRef<HTMLButtonElement>(null);const detail=useRef<HTMLDetailsElement>(null);useEffect(()=>{setExpanded(false);if(detail.current)detail.current.open=false;},[path]);useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==="Escape"){if(expanded){setExpanded(false);trigger.current?.focus();}if(detail.current?.open){detail.current.open=false;detail.current.querySelector('summary')?.focus();}}};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key)},[expanded]);return <header className="pz-header refresh-header"><div className="refresh-topbar"><div className="pz-container"><Link href="/stores"><MapPin size={14}/> Now serving Dombivli East</Link><a href={`tel:${site.phone}`}><Phone size={14}/>{site.phoneDisplay}</a></div></div><div className="pz-header-inner"><Link href="/" aria-label="PEZVO home" className="pz-logo"><BrandLogo priority/></Link><nav className="pz-desktop-nav" aria-label="Main navigation"><details ref={detail} className="refresh-nav-services"><summary>Services <ChevronDown size={15}/></summary><div className="refresh-nav-dropdown"><Link href="/services">Explore all services</Link>{CARE_SERVICES.map(s=><Link href={`/services/${s.slug}`} key={s.slug}>{s.name}</Link>)}</div></details>{links.map(l=><Link href={l.href} key={l.href} aria-current={path===l.href?"page":undefined}>{l.label}</Link>)}</nav><a className="pz-button pz-header-book" href={APP_URL}>Book a pickup</a><button ref={trigger} className="pz-menu-toggle" aria-label={expanded?"Close menu":"Open menu"} aria-expanded={expanded} aria-controls="mobile-menu" onClick={()=>setExpanded(!expanded)}>{expanded?<X/>:<Menu/>}</button></div>{expanded&&<nav id="mobile-menu" className="pz-mobile-nav" aria-label="Mobile navigation"><Link href="/">Home</Link><details><summary>Services <ChevronDown size={16}/></summary><div className="refresh-mobile-services"><Link href="/services">All services</Link>{CARE_SERVICES.map(s=><Link href={`/services/${s.slug}`} key={s.slug}>{s.name}</Link>)}</div></details>{links.map(l=><Link href={l.href} key={l.href} onClick={()=>setExpanded(false)}>{l.label}</Link>)}<Link href="/business">For business</Link><a className="pz-button" href={APP_URL}>Book a pickup</a></nav>}</header>}

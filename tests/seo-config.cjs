@@ -1,0 +1,12 @@
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict'), ts=require('typescript');
+const box={exports:{},URL};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/seo-config.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,box);
+const {httpsUrl,canonicalOrigin,isIndexableDeployment}=box.exports;
+assert.equal(canonicalOrigin('https://www.pezvo.in/pricing?x=1'),'https://pezvo.in');
+assert.equal(canonicalOrigin('https://pezvo.in/'),'https://pezvo.in');
+for(const u of ['http://pezvo.in','javascript:alert(1)','https://localhost','https://127.0.0.1','https://user:pass@pezvo.in']) assert.equal(httpsUrl(u),'');
+assert.equal(httpsUrl(undefined),'');assert.equal(httpsUrl('https://www.instagram.com/pezvo/'),'https://www.instagram.com/pezvo/');
+assert.equal(isIndexableDeployment('https://pezvo.in','production','production'),true);
+assert.equal(isIndexableDeployment('https://pezvo.in','preview','production'),false);
+assert.equal(isIndexableDeployment('https://pezvo.in','development','development'),false);
+assert.equal(isIndexableDeployment('http://localhost:3102',undefined,'production'),false);
+console.log('PASS SEO config: canonical host, unsafe URLs and preview/development index protection.');

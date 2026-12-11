@@ -1,17 +1,27 @@
-/** PEZVO presentation configuration. No production backend or domain is assumed. */
+import { canonicalOrigin, httpsUrl, isIndexableDeployment } from "./seo-config";
+const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL || "https://pezvo.in";
+export const INDEXABLE_SITE = isIndexableDeployment(configuredOrigin, process.env.VERCEL_ENV, process.env.NODE_ENV);
+/** PEZVO presentation configuration. Public brand, contact and canonical-domain settings. */
 export const site = {
   name: "PEZVO", legalName: "PEZVO", promise: "Freshness, Delivered.",
   tagline: "Premium Laundry & Dry Cleaning",
-  description: "Thoughtful laundry, specialist dry cleaning and precision finishing for the clothes you love. Discover PEZVO garment care and doorstep pickup in Navi Mumbai.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3100",
+  description: "Thoughtful laundry, specialist dry cleaning and precision finishing for the clothes you love. Discover PEZVO garment care and doorstep pickup in Dombivli East.",
+  url: canonicalOrigin(configuredOrigin) || "https://pezvo.in",
   phone: "+918828676480", phoneDisplay: "+91 88286 76480",
   phoneAlt: "+919326954087", phoneAltDisplay: "+91 93269 54087", whatsapp: "918828676480",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
-  address: { line1: "Shop No. 02", line2: "Kukshet Gaon, Plot No. 232, Sector 14", locality: "Nerul (W)", city: "Navi Mumbai", pincode: "400706", get full() { return `${this.line1}, ${this.line2}, ${this.locality}, ${this.city} ${this.pincode}`; } },
+  address: { line1: "F1-27, R Galleria", line2: "Runwal Gardens", locality: "Dombivli East", city: "Dombivli", pincode: "421204", get full() { return `${this.line1}, ${this.line2}, ${this.locality} ${this.pincode}`; } },
   hours: { open: "09:00", close: "21:00", display: "9am–9pm, every day" },
-  callbackMinutes: 15, turnaroundHours: 48, city: "Navi Mumbai", state: "Maharashtra", country: "IN",
-  social: { instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "", facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "", linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "" },
-  playStore: process.env.NEXT_PUBLIC_PLAY_STORE_URL || "/book-pickup", appStore: process.env.NEXT_PUBLIC_APP_STORE_URL || "/book-pickup",
+  callbackMinutes: 15, turnaroundHours: 48, city: "Dombivli East", state: "Maharashtra", country: "IN",
+  social: {
+    instagram: httpsUrl(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+    facebook: httpsUrl(process.env.NEXT_PUBLIC_FACEBOOK_URL),
+    linkedin: httpsUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL),
+    x: httpsUrl(process.env.NEXT_PUBLIC_X_URL),
+    youtube: httpsUrl(process.env.NEXT_PUBLIC_YOUTUBE_URL),
+  },
+  playStore: httpsUrl(process.env.NEXT_PUBLIC_PLAY_STORE_URL) || "https://play.google.com/store/apps/details?id=com.pezvo.customer",
+  appStore: httpsUrl(process.env.NEXT_PUBLIC_APP_STORE_URL),
 } as const;
 /** Customer web app, where bookings are placed. */
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.pezvo.in";

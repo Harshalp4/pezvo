@@ -55,13 +55,15 @@ export async function getServices(): Promise<{ services: Service[]; live: boolea
 /** Active coverage zones — the truthful source for area chips. */
 export async function getZones(): Promise<{ zones: ServiceZone[]; live: boolean }> {
   const data = await get<ServiceZone[]>("/api/service-zones/active");
-  if (data && data.length) return { zones: data, live: true };
+  const current = data?.filter(z => z.isActive && /dombivli\s*(east|\(e\))/i.test(`${z.name} ${z.area || ""}`));
+  if (current?.length) return { zones: current, live: true };
   return { zones: FALLBACK_ZONES, live: false };
 }
 
 export async function getStores(): Promise<{ stores: Store[]; live: boolean }> {
   const data = await get<Store[]>("/api/stores");
-  if (data && data.length) return { stores: data, live: true };
+  const current = data?.filter(s => s.isActive && /dombivli\s*(east|\(e\))/i.test(`${s.name} ${s.city} ${s.addressLine1} ${s.addressLine2}`));
+  if (current?.length) return { stores: current, live: true };
   return { stores: FALLBACK_STORES, live: false };
 }
 

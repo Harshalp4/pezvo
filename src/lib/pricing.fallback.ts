@@ -382,73 +382,15 @@ export const FALLBACK_SERVICES: Service[] = [
   }
 ];
 
-export const FALLBACK_ZONES: ServiceZone[] = [
-  {
-    "id": "84abf8eb-fca1-48d6-9f0e-b6db94a3acba",
-    "name": "Kharghar / Belapur",
-    "pincode": "400706",
-    "city": "Navi Mumbai",
-    "area": null,
-    "description": null,
-    "isActive": true,
-    "sortOrder": 0,
-    "assignedStoreId": null,
-    "assignedStoreName": null,
-    "createdAt": "2026-04-26T10:15:59.499012Z",
-    "updatedAt": "2026-04-26T10:15:59.499012Z"
-  },
-  {
-    "id": "9c4322a6-8840-42e1-8e91-d4c763fbba02",
-    "name": "Nerul / Seawoods",
-    "pincode": "400705",
-    "city": "Navi Mumbai",
-    "area": null,
-    "description": null,
-    "isActive": true,
-    "sortOrder": 0,
-    "assignedStoreId": null,
-    "assignedStoreName": null,
-    "createdAt": "2026-04-26T10:16:02.037322Z",
-    "updatedAt": "2026-04-26T10:16:02.037322Z"
-  },
-  {
-    "id": "de6ea2ff-3383-4aa3-8119-db2b3bbcdeea",
-    "name": "Vashi",
-    "pincode": "400614",
-    "city": "Navi Mumbai",
-    "area": null,
-    "description": null,
-    "isActive": true,
-    "sortOrder": 0,
-    "assignedStoreId": null,
-    "assignedStoreName": null,
-    "createdAt": "2026-04-26T10:16:00.916811Z",
-    "updatedAt": "2026-04-26T10:16:00.916811Z"
-  }
-];
-
-export const FALLBACK_STORES: Store[] = [
-  {
-    "id": "e1111111-1111-1111-1111-111111111111",
-    "name": "PEZVO Mahape Unit",
-    "addressLine1": "MIDC Industrial Area",
-    "addressLine2": null,
-    "city": "Navi Mumbai",
-    "state": "Maharashtra",
-    "pincode": "400709",
-    "latitude": 19.1136,
-    "longitude": 73.0082,
-    "phone": "+91 0000000000",
-    "email": null,
-    "googleMapsUrl": null,
-    "openTime": "08:00:00",
-    "closeTime": "20:00:00",
-    "isOpenSunday": false,
-    "serviceRadiusKm": 5,
-    "isActive": true,
-    "isHeadquarters": true
-  }
-];
+// Local presentation data is not an availability confirmation.
+export const FALLBACK_ZONES: ServiceZone[] = [{
+  id: "pezvo-dombivli-east", name: "Dombivli East", pincode: "421204",
+  city: "Dombivli", area: "Runwal Gardens", description: "Confirm pickup for your exact address with our team.",
+  isActive: true, sortOrder: 0, assignedStoreId: null, assignedStoreName: null,
+  createdAt: "2026-12-10T00:00:00Z", updatedAt: "2026-12-10T00:00:00Z",
+}];
+// Store contact details are provided by site.ts; no unverified map coordinates.
+export const FALLBACK_STORES: Store[] = [];
 
 /** Stamp shown in the UI when the site is running on mirrored data. */
 export const FALLBACK_SNAPSHOT_DATE = "2026-08-08";

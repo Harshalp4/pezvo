@@ -1,9 +1,10 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import BusinessEnquiryForm from "@/components/pezvo/BusinessEnquiryForm";
 import { whatsappLink } from "@/lib/site";
 
-export const metadata: Metadata = { title: "PEZVO for business", description: "Discuss garment and linen care for your business, residential community or team with PEZVO in Navi Mumbai.", alternates: { canonical: "/business" } };
+export const metadata = pageMetadata('Commercial Laundry Enquiries in Dombivli East', 'Discuss uniforms, business garments, linen and bulk care with PEZVO in Dombivli East. Share quantities and frequency for an individual quotation.', "/business");
 export default function Business() {
   return <>
     <PageHeader kicker="PEZVO FOR BUSINESS" lead="Great care." accent="Good for business." sub="For teams, hospitality and residential communities. Let’s discuss the care your business needs." image="/media/pezvo-atelier-droplet.webp" />

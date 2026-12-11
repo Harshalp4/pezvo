@@ -1,3 +1,5 @@
+import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,11 +12,11 @@ import { site } from "@/lib/site";
 export function generateStaticParams() { return ARTICLES.map(a=>({slug:a.slug})); }
 export async function generateMetadata({ params }: { params: Promise<{slug:string}> }): Promise<Metadata> {
   const {slug}=await params; const a=ARTICLES.find(a=>a.slug===slug); if(!a) return {};
-  return {title:a.title,description:a.excerpt,alternates:{canonical:`/blog/${a.slug}`},openGraph:{title:a.title,description:a.excerpt,type:"article",images:[`${site.url}${a.image}`]}};
+  return {...pageMetadata(a.title,a.excerpt,`/blog/${a.slug}`),openGraph:{title:a.title,description:a.excerpt,url:`${site.url}/blog/${a.slug}`,type:"article",images:[`${site.url}${a.image}`]}};
 }
 export default async function ArticlePage({ params }: { params: Promise<{slug:string}> }) {
   const {slug}=await params; const a=ARTICLES.find(a=>a.slug===slug); if(!a) notFound();
-  return <><article className="section article-page"><div className="wrap">
+  return <><JsonLd data={{"@context":"https://schema.org","@type":"BlogPosting",headline:a.title,description:a.excerpt,image:`${site.url}${a.image}`,mainEntityOfPage:`${site.url}/blog/${a.slug}`,publisher:{"@id":`${site.url}/#business`},inLanguage:"en-IN"}}/><article className="section article-page"><div className="wrap">
     <Link className="journal-read" href="/blog"><ArrowLeft size={17} aria-hidden="true"/> All stories</Link>
     <header className="article-heading"><div className="journal-meta"><span>{a.category}</span><span>{articleMinutes(a)} min read</span></div><h1>{a.title}</h1><p>{a.excerpt}</p></header>
     <div className="article-cover"><Image src={a.image} alt={a.alt} fill priority sizes="(max-width:700px) 100vw, 1200px" className={a.image.includes("/pricing/")?"object-contain":"object-cover"}/></div>

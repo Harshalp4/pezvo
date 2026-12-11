@@ -60,7 +60,7 @@ export const STORY = {
     "Your clothes should look pressed on the day you wear them — not just on the day they come back.",
 
   vision:
-    "We are not trying to be the biggest cleaner in Navi Mumbai. We are trying to be the one whose work is still visible a week later.",
+    "We are not trying to be the biggest cleaner in Dombivli East. We are trying to be the one whose work is still visible a week later.",
 } as const;
 
 export type Milestone = { year: string; title: string; body: string; done: boolean };

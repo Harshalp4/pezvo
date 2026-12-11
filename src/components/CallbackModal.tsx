@@ -188,7 +188,7 @@ export default function CallbackModal({ seed, onClose }: { seed: CallbackSeed; o
               title="Enter a 6-digit pincode"
               value={pincode}
               onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-              placeholder="400706"
+              placeholder="421204"
               autoComplete="postal-code"
               className="min-h-12 w-full rounded-sm border border-line px-3.5 py-3 font-mono text-[0.9375rem] outline-none focus:border-blue-400 focus:ring-[3px] focus:ring-blue-50"
             />

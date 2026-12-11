@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import BrandDrop from "@/components/pezvo/BrandDrop";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -10,11 +11,7 @@ import { getRewards, ordinal } from "@/lib/offers";
 import "@/components/offers/offers.css";
 import "./pricing.css";
 
-export const metadata: Metadata = {
-  title: "Pricing — clear care, by the piece",
-  description: "Find your garment in PEZVO’s visual care catalogue. Explore prices for dry cleaning, steam pressing, shoes, leather and household fabrics.",
-  alternates: { canonical: "/pricing" },
-};
+export const metadata = pageMetadata('Laundry & Dry Cleaning Prices in Dombivli East', 'Explore PEZVO prices for dry cleaning, steam ironing, shoes and household fabrics in Dombivli East. Final care and quotes confirmed before cleaning.', "/pricing");
 export const revalidate = 3600;
 
 export default async function Pricing({ searchParams }: { searchParams: Promise<{ service?: string }> }) {

@@ -1,0 +1,5 @@
+[
+  {"start":0.85,"end":1.98,"x":0.5,"y":0.75,"label":"Tap Book pickup","result":"Your pickup details open for review."},
+  {"start":13.05,"end":13.98,"x":0.5,"y":0.479,"label":"Tap to reveal","result":"Your scratch-card reward appears."},
+  {"start":22.1,"end":22.95,"x":0.5,"y":0.811,"label":"Tap Spin now","result":"The wheel spins to reveal your reward."}
+]

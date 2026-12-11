@@ -1,11 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  distDir: process.env.NEXT_BUILD_DIR || ".next",
   images: {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
     return [
+      { source: "/:path*", has: [{type: "host", value: "www.pezvo.in"}], destination: "https://pezvo.in/:path*", permanent: true },
       {
         // /coverage was folded into /contact — "do you serve my area" is a
         // contact question.
@@ -22,12 +24,6 @@ const nextConfig = {
       {
         source: "/corporate",
         destination: "/business",
-        permanent: true,
-      },
-      {
-        // 12 per-service detail pages collapse into the one services page.
-        source: "/services/:slug",
-        destination: "/services",
         permanent: true,
       },
       {
