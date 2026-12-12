@@ -1,13 +1,13 @@
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict'), ts = require('typescript');
 const code = ts.transpileModule(fs.readFileSync('src/lib/attribution.ts','utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
 const stored = new Map();
-const window = {location:{search:'?utm_source=facebook&utm_campaign=care&phone=8828676480'},localStorage:{getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)}};
+const window = {location:{search:'?utm_source=facebook&utm_campaign=care&phone=9185057060'},localStorage:{getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)}};
 const ctx={exports:{},window,URL,URLSearchParams,Date};vm.runInNewContext(code,ctx);
 const {readCampaign,campaignFromSearch}=ctx.exports;
 assert.equal(readCampaign(),'utm_source=facebook&utm_campaign=care');
 window.location.search=''; assert.equal(readCampaign(),'utm_source=facebook&utm_campaign=care');
 window.location.search='?utm_source=google&utm_content=shoe'; assert.equal(readCampaign(),'utm_source=google&utm_content=shoe');
-assert.equal(campaignFromSearch('?utm_source=a%40b.com&utm_term=8828676480&secret=x'),'');
+assert.equal(campaignFromSearch('?utm_source=a%40b.com&utm_term=9185057060&secret=x'),'');
 window.location.search='';stored.set('presso_campaign_v1',JSON.stringify({value:'utm_source=old',at:Date.now()-31*86400000}));assert.equal(readCampaign(),'');
 window.localStorage.getItem=()=>{throw Error('blocked')};assert.equal(readCampaign(),'');
 console.log('PASS attribution navigation, replacement, expiry, allowlist and unavailable storage');

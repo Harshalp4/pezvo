@@ -19,7 +19,7 @@ assert.ok(validate({ ...valid, area: 'a'.repeat(161) }).area);
 for (const field of ['name', 'phone', 'area', 'service', 'requirements']) assert.ok(validate({ ...valid, [field]: '' })[field]);
 const draft = message(valid);
 for (const value of [valid.company, valid.email, valid.area, valid.service, valid.requirements, '+91 9000000000']) assert.ok(draft.includes(value), value);
-assert.equal(new URL('https://wa.me/918828676480?text=' + encodeURIComponent(draft)).searchParams.get('text'), draft);
+assert.equal(new URL('https://wa.me/919185057060?text=' + encodeURIComponent(draft)).searchParams.get('text'), draft);
 const minimal = message({ ...valid, type: 'Bulk order', company: '', email: '' });
 assert.match(minimal, /bulk order enquiry/);
 assert.doesNotMatch(minimal, /Business \/ organisation:|Email:/);

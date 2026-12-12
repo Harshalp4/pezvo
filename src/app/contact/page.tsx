@@ -16,7 +16,7 @@ export default async function Contact() {
     <section className="pz-section">
       <div className="pz-container pz-content-grid">
         <div>
-          <div className="pz-contact-block"><h2>CALL OUR TEAM</h2><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a><a href={`tel:${site.phoneAlt}`}>{site.phoneAltDisplay}</a></div>
+          <div className="pz-contact-block"><h2>CALL OUR TEAM</h2><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></div>
           <div className="pz-contact-block"><h2>CHAT WITH US</h2><a href={whatsappLink("Hi PEZVO, I’d like to enquire about a pickup.")} target="_blank" rel="noopener noreferrer">Start a WhatsApp conversation ↗</a>{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}</div>
           <div className="pz-contact-block"><h2>VISIT THE TEAM</h2><address>{site.address.line1}<br />{site.address.line2}<br />{site.address.locality} – {site.address.pincode}</address><a className="pz-text-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.full)}`} target="_blank" rel="noopener noreferrer">Find us on Maps ↗</a></div>
         </div>

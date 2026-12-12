@@ -12,7 +12,7 @@ export function businessSchema() {
       address:{"@type":"PostalAddress",streetAddress:`${site.address.line1}, ${site.address.line2}`,addressLocality:site.address.locality,addressRegion:site.state,postalCode:site.address.pincode,addressCountry:site.country},
       areaServed:{"@type":"AdministrativeArea",name:"Dombivli East"},
       openingHoursSpecification:[{"@type":"OpeningHoursSpecification",dayOfWeek:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],opens:site.hours.open,closes:site.hours.close}],
-      contactPoint:[site.phone,site.phoneAlt].map(telephone=>({"@type":"ContactPoint",telephone,contactType:"customer service"})),
+      contactPoint:[site.phone].map(telephone=>({"@type":"ContactPoint",telephone,contactType:"customer service"})),
       sameAs:Object.values(site.social).filter(Boolean),hasMap:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.full)}`},
     {"@type":"WebSite","@id":`${site.url}/#website`,url:site.url,name:site.name,inLanguage:"en-IN",publisher:{"@id":`${site.url}/#business`}},
   ]};
