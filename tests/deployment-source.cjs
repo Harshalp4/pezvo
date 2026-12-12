@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict');
+const { verify } = require('../scripts/verify-deployment-source.cjs');
+const identity = { repository: 'Harshalp4/pezvo' };
+const production = { VERCEL: '1', VERCEL_ENV: 'production', VERCEL_GIT_REPO_OWNER: 'Harshalp4', VERCEL_GIT_REPO_SLUG: 'pezvo', VERCEL_GIT_COMMIT_REF: 'main' };
+assert.doesNotThrow(() => verify({}, identity));
+assert.doesNotThrow(() => verify(production, identity));
+assert.throws(() => verify({ ...production, VERCEL_GIT_REPO_SLUG: 'pezvo-app' }, identity));
+assert.throws(() => verify({ VERCEL: '1', VERCEL_ENV: 'production' }, identity));
+assert.throws(() => verify({ ...production, VERCEL_GIT_COMMIT_REF: 'old-site' }, identity));
+assert.throws(() => verify(production, { repository: 'Harshalp4/pezvo-app' }));
+assert.doesNotThrow(() => verify({ ...production, VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'feature' }, identity));
+console.log('Deployment guard checks passed: canonical main allowed; old repo, missing metadata and non-main production rejected.');
