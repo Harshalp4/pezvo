@@ -21,7 +21,7 @@ export const site = {
     youtube: httpsUrl(process.env.NEXT_PUBLIC_YOUTUBE_URL),
   },
   playStore: httpsUrl(process.env.NEXT_PUBLIC_PLAY_STORE_URL) || "https://play.google.com/store/apps/details?id=com.pezvo.customer",
-  appStore: httpsUrl(process.env.NEXT_PUBLIC_APP_STORE_URL),
+  appStore: httpsUrl(process.env.NEXT_PUBLIC_APP_STORE_URL) || "https://apps.apple.com/in/app/pezvo-laundry-dry-cleaning/id6845356802",
 } as const;
 /** Customer web app, where bookings are placed. */
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.pezvo.in";
