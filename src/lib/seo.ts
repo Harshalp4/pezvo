@@ -8,7 +8,7 @@ export function pageMetadata(title: string, description: string, path: string): 
 export function businessSchema() {
   return {"@context":"https://schema.org","@graph":[
     {"@type":"DryCleaningOrLaundry","@id":`${site.url}/#business`,name:site.name,url:site.url,description:site.description,slogan:site.promise,
-      logo:`${site.url}/brand/pezvo-logo-droplet.png`,image:`${site.url}/brand/pezvo-logo-droplet.png`,telephone:site.phone,
+      logo:`${site.url}/brand/pezvo-logo.png`,image:`${site.url}/brand/pezvo-logo.png`,telephone:site.phone,
       address:{"@type":"PostalAddress",streetAddress:`${site.address.line1}, ${site.address.line2}`,addressLocality:site.address.locality,addressRegion:site.state,postalCode:site.address.pincode,addressCountry:site.country},
       areaServed:{"@type":"AdministrativeArea",name:"Dombivli East"},
       openingHoursSpecification:[{"@type":"OpeningHoursSpecification",dayOfWeek:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],opens:site.hours.open,closes:site.hours.close}],
