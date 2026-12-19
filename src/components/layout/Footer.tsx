@@ -4,10 +4,10 @@ import { ArrowUpRight, Phone } from "lucide-react";
 import { SocialIcon, StoreIcon, WhatsAppIcon, type SocialName } from "@/components/brand/SocialIcons";
 import { site, whatsappLink } from "@/lib/site";
 const socials: {name:SocialName; label:string}[] = [{name:"facebook",label:"Facebook"},{name:"linkedin",label:"LinkedIn"},{name:"instagram",label:"Instagram"},{name:"x",label:"X"},{name:"youtube",label:"YouTube"}];
-export default function Footer({ logoUrl = "" }: { logoUrl?: string } = {}) {
+export default function Footer() {
   const activeSocials = socials.filter(s=>site.social[s.name]);
   return <footer className="pz-footer"><div className="pz-container pz-footer-grid">
-    <div className="pz-footer-brand"><Link href="/" aria-label="PEZVO home"><BrandLogo footer src={logoUrl}/></Link><p>A little more care for your clothes.<br/>A little more time for you.</p><span>PREMIUM LAUNDRY & DRY CLEANING</span><address className="footer-address">{site.address.line1}, {site.address.line2}<br/>{site.address.locality}, {site.state} {site.address.pincode}</address></div>
+    <div className="pz-footer-brand"><Link href="/" aria-label="PEZVO home"><BrandLogo footer/></Link><p>A little more care for your clothes.<br/>A little more time for you.</p><span>PREMIUM LAUNDRY & DRY CLEANING</span><address className="footer-address">{site.address.line1}, {site.address.line2}<br/>{site.address.locality}, {site.state} {site.address.pincode}</address></div>
     <div><h2>Explore</h2>{[["Services","/services"],["Pricing","/pricing"],["How it works","/how-it-works"],["The care journal","/blog"],["Get the app","/app"]].map(([t,h])=><Link key={h} href={h}>{t}</Link>)}</div>
     <div><h2>PEZVO</h2>{[["Our story","/about"],["Our store","/stores"],["Partnership enquiries","/franchise"],["The care gallery","/gallery"],["For business","/business"],["Questions & answers","/faq"]].map(([t,h])=><Link key={h} href={h}>{t}</Link>)}</div>
     <div><h2>Let’s talk</h2><a href={`tel:${site.phone}`}><Phone size={15}/>{site.phoneDisplay}</a><a href={whatsappLink("Hi PEZVO, I’d like to enquire about garment care in Dombivli East.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon width={18} height={18}/>Chat on WhatsApp <ArrowUpRight size={14}/></a><Link href="/stores">Dombivli East, Maharashtra</Link><p className="pz-footer-hours">{site.hours.display}</p></div>

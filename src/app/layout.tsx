@@ -13,7 +13,6 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileBar from "@/components/layout/MobileBar";
 import { site, INDEXABLE_SITE } from "@/lib/site";
-import { getBrandLogoUrl } from "@/lib/api";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Laundry & Dry Cleaning in Dombivli East | PEZVO", template: "%s | PEZVO" },
@@ -25,11 +24,10 @@ export const metadata: Metadata = {
   robots: { index: INDEXABLE_SITE, follow: true },
 };
 export const viewport: Viewport = { themeColor: "#044F60", width: "device-width", initialScale: 1 };
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const logoUrl = await getBrandLogoUrl();
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en-IN"><body>
     <JsonLd data={businessSchema()} />
     <a className="skip-link" href="#main">Skip to content</a>
-    <CallbackProvider><Header logoUrl={logoUrl} /><main id="main">{children}</main><Footer logoUrl={logoUrl} /><MobileBar /></CallbackProvider>
+    <CallbackProvider><Header /><main id="main">{children}</main><Footer /><MobileBar /></CallbackProvider>
   </body></html>;
 }

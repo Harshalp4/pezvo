@@ -4,7 +4,7 @@
 
 | Website asset | Source | Use |
 |---|---|---|
-| `public/brand/pezvo-logo.webp` / `.png` | New PEZVO logo supplied by the owner, 2026-12-19 | Trimmed to 1200 px wide; admin can replace it (Settings → Brand logo) |
+| `public/brand/pezvo-logo-droplet.webp` / `.png` | User attachment `codex-clipboard-005d4f1c-b68a-435d-b8e4-4b776b578d76.png` | Exact attached logo with gold droplet/ripples, header/footer/social image and organization metadata |
 | `public/brand/pezvo-icon-droplet.webp` / `.png` | Built-in imagegen edit of the existing wave icon | Compact icon, favicon/Apple icon |
 | `public/photos/hero-press.mp4` / `.jpg` | Existing source site; cottonbro studio / Pexels 5901661 | Scene 1, 12-second muted MP4, 1.78 MB, matching poster |
 | `public/media/garment-steaming.mp4` / `.webp` | Ron Lach / [Pexels 9594988](https://www.pexels.com/video/a-person-steaming-a-long-sleeve-shirt-9594988/) | Scene 2, sage shirt against a neutral background, 12 seconds, matching poster |

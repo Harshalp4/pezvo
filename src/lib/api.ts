@@ -72,16 +72,6 @@ export async function getConfig(): Promise<Record<string, string>> {
 }
 
 /**
- * Logo uploaded in admin (Settings → Brand logo), as a full URL, or "" to use
- * the built-in /brand/pezvo-logo.webp. The API sends a path on itself.
- */
-export async function getBrandLogoUrl(): Promise<string> {
-  const raw = ((await getConfig()).brand_logo_url || "").trim();
-  if (raw.startsWith("/api/brand/logo")) return BASE ? `${BASE}${raw}` : "";
-  return raw.startsWith("https://") ? raw : "";
-}
-
-/**
  * Published customer testimonials.
  *
  * There is deliberately NO fallback list. If the API returns nothing, the site
