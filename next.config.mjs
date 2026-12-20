@@ -8,6 +8,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/:path*", has: [{type: "host", value: "www.pezvo.in"}], destination: "https://pezvo.in/:path*", permanent: true },
+      // Marketing tracked links / QR codes: the API records the scan and sends
+      // the visitor to the right store. 302 so each scan reaches the API.
+      { source: "/go/:slug", destination: "https://api.pezvo.in/go/:slug", statusCode: 302 },
       {
         // /coverage was folded into /contact — "do you serve my area" is a
         // contact question.

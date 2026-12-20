@@ -19,7 +19,7 @@ assert.equal(ctx.exports.attributedPlayUrl('https://example.com', 'utm_source=x'
 console.log('PASS Play referrer encoding and destination restriction');
 
 assert.equal(new URL(ctx.exports.attributedPlayUrl(tagged.toString(), '')).searchParams.has('referrer'), false);
-const apple = 'https://apps.apple.com/app/id6780192938';
+const apple = 'https://apps.apple.com/app/id6845356802';
 assert.equal(ctx.exports.attributedAppleUrl(apple, 'utm_source=ig', ''), apple);
 const ios = new URL(ctx.exports.attributedAppleUrl(apple, 'utm_source=ig&utm_medium=social&utm_campaign=wk1', '123456'));
 assert.equal(ios.searchParams.get('ct'), 'ig_social_wk1');

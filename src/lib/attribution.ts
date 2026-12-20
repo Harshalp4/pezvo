@@ -45,7 +45,7 @@ export function attributedPlayUrl(href: string, campaign: string): string {
 export function attributedAppleUrl(href: string, campaign: string, providerToken: string): string {
   try {
     const url = new URL(href);
-    if (url.origin !== 'https://apps.apple.com' || !url.pathname.endsWith('/id6780192938') || !/^\d+$/.test(providerToken)) return href;
+    if (url.origin !== 'https://apps.apple.com' || !url.pathname.endsWith('/id6845356802') || !/^\d+$/.test(providerToken)) return href;
     const labels = new URLSearchParams(campaignFromSearch(campaign));
     const token = [labels.get('utm_source'), labels.get('utm_medium'), labels.get('utm_campaign')].filter(Boolean).join('_');
     // Never silently truncate distinct campaigns into the same Apple token.
