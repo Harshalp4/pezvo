@@ -3,7 +3,7 @@ const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL || "https://pezvo.in";
 export const INDEXABLE_SITE = isIndexableDeployment(configuredOrigin, process.env.VERCEL_ENV, process.env.NODE_ENV);
 /** PEZVO presentation configuration. Public brand, contact and canonical-domain settings. */
 export const site = {
-  name: "PEZVO", legalName: "PEZVO", promise: "Freshness, Delivered.",
+  name: "PEZVO", legalName: "PEZVO", promise: "Confidence in Every Fold.",
   tagline: "Premium Laundry & Dry Cleaning",
   description: "Thoughtful laundry, specialist dry cleaning and precision finishing for the clothes you love. Discover PEZVO garment care and doorstep pickup in Dombivli East.",
   url: canonicalOrigin(configuredOrigin) || "https://pezvo.in",
