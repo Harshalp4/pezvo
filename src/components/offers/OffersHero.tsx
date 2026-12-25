@@ -1,5 +1,5 @@
 import "./offers.css";
-import { ArrowUpRight, Coins, Gift, GraduationCap, Wallet } from "lucide-react";
+import { ArrowUpRight, Gift, GraduationCap, Users, Wallet } from "lucide-react";
 import { APP_URL, ordinal, offerTerms, type LiveOffer, type Rewards } from "@/lib/offers";
 
 function headline(o: LiveOffer): string | null {
@@ -12,16 +12,16 @@ function headline(o: LiveOffer): string | null {
 /**
  * Offers page opener: the headline and the three always-on rewards on the
  * left, this week's coupon as a ticket (with the stamp card behind it) on the
- * right. Falls back to the welcome wallet when no coupon is running.
+ * right. Falls back to the welcome Pezvo Cash when no coupon is running.
  */
 export default function OffersHero({ offers, r }: { offers: LiveOffer[]; r: Rewards }) {
   const offer = offers[0];
   const nth = ordinal(r.ordersNeeded + 1);
   const free = r.freeOrderEnabled && r.freeOrderCap > 0;
   const chips = [
-    r.welcomeAmount > 0 && { icon: Wallet, big: `₹${r.welcomeAmount}`, small: "welcome wallet" },
+    r.welcomeAmount > 0 && { icon: Wallet, big: `₹${r.welcomeAmount}`, small: "welcome Pezvo Cash" },
     free && { icon: Gift, big: `Every ${nth}`, small: "order free" },
-    { icon: Coins, big: `${r.coinEarnPercent}%`, small: "back as coins" },
+    r.referralAmount > 0 && { icon: Users, big: `₹${r.referralAmount}`, small: "per friend referred" },
     r.studentPercent > 0 && { icon: GraduationCap, big: `${r.studentPercent}% off`, small: "for students" },
   ].filter(Boolean) as { icon: typeof Wallet; big: string; small: string }[];
   const more = offers.slice(1);
@@ -33,7 +33,7 @@ export default function OffersHero({ offers, r }: { offers: LiveOffer[]; r: Rewa
           <p className="pz-eyebrow">OFFERS &amp; REWARDS</p>
           <h1>Good care.<br /><em>Even better value.</em></h1>
           <p className="pz-page-lede">
-            Money in your wallet when you join, a free order for regulars, coins back on every bill and a student discount.
+            Pezvo Cash when you join, a free order for regulars, money for every friend you refer, cashback on every order and a student discount. Every reward is in rupees.
             Here is everything you can save with PEZVO, and how each offer works.
           </p>
           <ul className="pz-hero-chips">
@@ -73,9 +73,9 @@ export default function OffersHero({ offers, r }: { offers: LiveOffer[]; r: Rewa
             <div className="pz-ticket">
               <span className="pz-ticket-kicker">WHEN YOU JOIN</span>
               <strong>₹{r.welcomeAmount}</strong>
-              <p>In your wallet, no code needed</p>
+              <p>Pezvo Cash in the app, no code needed</p>
               <div className="pz-ticket-cut" />
-              <div className="pz-ticket-foot"><small>Up to {r.walletPercent}% of each order · valid {r.welcomeDays} days</small></div>
+              <div className="pz-ticket-foot"><small>{r.walletMax > 0 ? `Up to ₹${r.walletMax} on each order · ` : ""}valid {r.welcomeDays} days</small></div>
             </div>
           )}
         </div>

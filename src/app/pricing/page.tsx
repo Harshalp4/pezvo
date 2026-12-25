@@ -35,9 +35,9 @@ export default async function Pricing({ searchParams }: { searchParams: Promise<
       <RateCard services={services} initialService={service} />
       <p className="pz-pricing-units">Garments are priced per piece. Carpet and sofa-cover units are shown with each item.</p>
       <div className="pz-save-box" aria-label="Ways to save">
-        <div><b>₹{r.welcomeAmount} welcome wallet</b><span>Up to ₹{r.walletMax} off each of your first orders.</span></div>
+        <div><b>₹{r.welcomeAmount} welcome Pezvo Cash</b><span>Up to ₹{r.walletMax} off each of your first orders.</span></div>
         <div><b>Every {ordinal(r.ordersNeeded + 1)} order free</b><span>{r.ordersNeeded} orders of ₹{r.stampMin}+ in {r.windowDays} days, then one free up to ₹{r.freeOrderCap}.</span></div>
-        <div><b>{r.coinEarnPercent}% back in coins</b><span>On every order. <Link href="/offers">See all offers →</Link></span></div>
+        <div><b>₹{r.referralAmount} for every friend</b><span>Refer &amp; Earn, plus up to {r.cashbackPercent}% cashback as Pezvo Cash. <Link href="/offers">See all offers →</Link></span></div>
       </div>
     </div></section>
     <Closing />

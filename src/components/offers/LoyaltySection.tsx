@@ -25,11 +25,11 @@ export default function LoyaltySection({ r }: { r: Rewards }) {
     { d: `Day ${days(n) + 4}`, a: freeBill, s: `Free order · pays ₹${freeBill - freeOff}`, c: "free" },
   ];
   const rules: [string, string][] = [
-    ["What earns a stamp", `A delivered order with an items total of ₹${r.stampMin} or more, before discounts. Orders paid partly with the wallet, coins or a coupon still count.`],
+    ["What earns a stamp", `A delivered order with an items total of ₹${r.stampMin} or more, before discounts. Orders paid partly with Pezvo Cash or a coupon still count.`],
     ["What doesn't", `Orders under ₹${r.stampMin}, cancelled orders, and the free order itself.`],
     ["The reward", `On the ${ordinal(n)} stamp you get a free order worth up to ₹${r.freeOrderCap}, ready in your coupons. Then your card starts again.`],
     [`${r.windowDays}-day window`, `Each stamp lasts ${r.windowDays} days from delivery. Old stamps drop off one at a time, so a quiet month never wipes the whole card.`],
-    ["One offer per order", "The free order is that order's offer: no wallet money or other coupon on the same order. Coins still work."],
+    ["One offer per order", "The free order is that order's offer: no Pezvo Cash or other coupon on the same order."],
     ["You choose when", `It's never applied automatically. Tap USE on the stamp card in the app when you want it. On a smaller bill it covers the whole bill.`],
   ];
   return (
@@ -41,7 +41,7 @@ export default function LoyaltySection({ r }: { r: Rewards }) {
             <h2>Every {nth} order.<br /><em>On us.</em></h2>
             <p className="pz-loyalty-lead">
               Place {n} orders of ₹{r.stampMin} or more within {r.windowDays} days and your {nth} order is free, up to ₹{r.freeOrderCap}.
-              It runs alongside your coins and your welcome wallet.
+              It runs alongside your Pezvo Cash.
             </p>
             <a className="pz-button" href={APP_URL}>Start your card</a>
           </div>

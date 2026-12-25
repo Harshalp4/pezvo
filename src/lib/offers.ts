@@ -4,21 +4,24 @@ export { APP_URL } from "./site";
 
 /**
  * The always-on rewards, read from the same admin settings the app and the
- * server use (GET /api/config). Defaults match the server's defaults.
+ * server use (GET /api/config). Every reward is in rupees: one Pezvo Cash
+ * balance in the app. Defaults match the server's defaults.
  */
 export type Rewards = {
   welcomeAmount: number;
   welcomeDays: number;
-  walletPercent: number;
   walletMax: number;
   freeOrderEnabled: boolean;
   ordersNeeded: number;
   stampMin: number;
   windowDays: number;
   freeOrderCap: number;
-  coinEarnPercent: number;
-  coinMaxPercent: number;
-  coinsPerRupee: number;
+  /** Cashback on delivered orders, credited as Pezvo Cash (percent, "up to"). */
+  cashbackPercent: number;
+  /** Refer & Earn: Pezvo Cash for the referrer once the friend's order is delivered. */
+  referralAmount: number;
+  /** The friend's first order must be at least this much for the referral to pay out. */
+  referralMinOrder: number;
   studentPercent: number;
 };
 
@@ -32,16 +35,15 @@ export async function getRewards(): Promise<Rewards> {
   return {
     welcomeAmount: num(cfg, "welcome_wallet_amount", 300),
     welcomeDays: num(cfg, "welcome_wallet_expiry_days", 90),
-    walletPercent: num(cfg, "wallet_max_percent_per_order", 20),
     walletMax: num(cfg, "wallet_max_rupees_per_order", 75),
     freeOrderEnabled: (cfg.loyalty_free_order_enabled ?? "true").trim().toLowerCase() !== "false",
     ordersNeeded: Math.max(1, num(cfg, "loyalty_orders_needed", 5)),
     stampMin: num(cfg, "loyalty_min_order_amount", 300),
     windowDays: Math.max(1, num(cfg, "loyalty_window_days", 60)),
     freeOrderCap: num(cfg, "loyalty_reward_cap", 300),
-    coinEarnPercent: num(cfg, "coin_earn_percent", 1),
-    coinMaxPercent: num(cfg, "max_coin_redemption_percent", 10),
-    coinsPerRupee: Math.max(1, num(cfg, "coins_per_rupee", 10)),
+    cashbackPercent: num(cfg, "cashback_percent", num(cfg, "coin_earn_percent", 1)),
+    referralAmount: num(cfg, "referral_reward_amount", 100),
+    referralMinOrder: num(cfg, "referral_min_order_amount", 299),
     studentPercent: num(cfg, "student_discount_percent", 20),
   };
 }

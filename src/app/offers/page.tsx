@@ -10,17 +10,17 @@ import { getLiveOffers, getRewards } from "@/lib/offers";
 export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Offers & rewards",
-  description: "PEZVO loyalty: every 6th order free, ₹300 welcome wallet, coins on every order and this week's coupon. How each offer works, in plain words.",
+  description: "PEZVO rewards, all in rupees: ₹300 welcome Pezvo Cash, every 6th order free, cashback, Refer & Earn and this week's coupon. How each offer works, in plain words.",
   alternates: { canonical: "/offers" },
 };
 
 export default async function Offers() {
   const [offers, r] = await Promise.all([getLiveOffers(), getRewards()]);
   const rules: [string, string][] = [
-    ["One offer per order", `Each order takes one offer: a coupon, your wallet money or the student discount. You choose at checkout.`],
-    ["Coupon or wallet", `When a coupon is on the order, your wallet money stays for the next one.`],
-    ["Wallet limit", `Up to ${r.walletPercent}% of an order${r.walletMax > 0 ? `, never more than ₹${r.walletMax}` : ""}, so the ₹${r.welcomeAmount} lasts several orders. Welcome money is valid for ${r.welcomeDays} days.`],
-    ["Coins add to anything", `${r.coinsPerRupee} coins = ₹1, up to ${r.coinMaxPercent}% of a bill. You earn ${r.coinEarnPercent}% of what you pay, after delivery.`],
+    ["One offer per order", `Each order takes one offer: a coupon, your Pezvo Cash or the student discount. You choose at checkout.`],
+    ["Coupon or Pezvo Cash", `When a coupon is on the order, your Pezvo Cash stays for the next one.`],
+    ["Pezvo Cash limit", `Pezvo Cash is money in rupees, in one balance in the app.${r.walletMax > 0 ? ` You can use up to ₹${r.walletMax} of it on each order, so the ₹${r.welcomeAmount} welcome money lasts several orders.` : ""} Welcome money is valid for ${r.welcomeDays} days.`],
+    ["Every reward is in rupees", `Cashback, Refer & Earn, scratch cards, the daily streak and in-app games all add Pezvo Cash to your balance. No points to convert.`],
     ["Minimum order", `A coupon's minimum is checked on your items total, before any discount.`],
   ];
   return <>
