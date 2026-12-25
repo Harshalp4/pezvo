@@ -10,7 +10,7 @@ const features=[
   {id:"pickup",number:"01",icon:CalendarClock,title:"Pick a time that fits.",label:"QUICK PICKUP",text:"See available pickup slots from your home screen, with your saved address close at hand.",image:"simulator-home.png",alt:"Actual PEZVO app home screen with available pickup slots"},
   {id:"review",number:"02",icon:Smartphone,title:"Your care. Your choice.",label:"REVIEW BEFORE YOU BOOK",text:"Check pickup details, choose your care and review the terms before confirming.",image:"simulator-review.png",alt:"Actual PEZVO pickup review with time, address and care details"},
   {id:"orders",number:"03",icon:ReceiptText,title:"From pickup to delivered.",label:"ORDER UPDATES",text:"Follow your order through care, see its completed status and find the invoice in one place.",image:"simulator-detail.png",alt:"Actual PEZVO order detail screen showing rider-assigned status"},
-  {id:"rewards",number:"04",icon:Gift,title:"A little extra, for you.",label:"PEZVO CASH & REWARDS",text:"Scratch cards, Spin & Win and your daily streak add real rupees to your Pezvo Cash. Eligibility and offer terms apply.",image:"simulator-rewards-dec10.png",alt:"PEZVO rewards screen with Pezvo Cash and wardrobe passport"},
+  {id:"rewards",number:"04",icon:Gift,title:"A little extra, for you.",label:"PEZVO CASH & REWARDS",text:"Scratch cards, games and your daily streak add real rupees to your Pezvo Cash. Eligibility and offer terms apply.",image:"simulator-rewards-dec10.png",alt:"PEZVO rewards screen with Pezvo Cash and wardrobe passport"},
 ];
 export default function AppShowcase({page=false}:{page?:boolean}) {
  const Heading=page?"h1":"h2";

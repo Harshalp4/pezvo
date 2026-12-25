@@ -42,8 +42,8 @@ export async function getRewards(): Promise<Rewards> {
     windowDays: Math.max(1, num(cfg, "loyalty_window_days", 60)),
     freeOrderCap: num(cfg, "loyalty_reward_cap", 300),
     cashbackPercent: num(cfg, "cashback_percent", num(cfg, "coin_earn_percent", 1)),
-    referralAmount: num(cfg, "referral_reward_amount", 100),
-    referralMinOrder: num(cfg, "referral_min_order_amount", 299),
+    referralAmount: num(cfg, "referral_reward_rupees", 100),
+    referralMinOrder: num(cfg, "referral_min_order_rupees", 299),
     studentPercent: num(cfg, "student_discount_percent", 20),
   };
 }
