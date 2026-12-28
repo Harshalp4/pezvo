@@ -9,6 +9,9 @@ import type {
 } from "./types";
 import { FALLBACK_SERVICES, FALLBACK_ZONES, FALLBACK_STORES } from "./pricing.fallback";
 
+/** Zone names that may be shown as served on this site (Kalyan-Dombivli only). */
+export const SERVED_ZONE = /\b(dombivli|kalyan)\b/i;
+
 const BASE = (process.env.NEXT_PUBLIC_PEZVO_API_BASE_URL || "").replace(/\/$/, "");
 
 /** ISR window for catalogue data. Prices change rarely; an hour is plenty. */
@@ -55,7 +58,9 @@ export async function getServices(): Promise<{ services: Service[]; live: boolea
 /** Active coverage zones — the truthful source for area chips. */
 export async function getZones(): Promise<{ zones: ServiceZone[]; live: boolean }> {
   const data = await get<ServiceZone[]>("/api/service-zones/active");
-  const current = data?.filter(z => z.isActive && /dombivli\s*(east|\(e\))/i.test(`${z.name} ${z.area || ""}`));
+  // Only Kalyan-Dombivli zones count; older Navi Mumbai rows must never show.
+  // The live zone is named plain "Dombivli" (pincode 421204), so "east" is not required.
+  const current = data?.filter(z => z.isActive && SERVED_ZONE.test(`${z.name} ${z.area || ""} ${z.city || ""}`));
   if (current?.length) return { zones: current, live: true };
   return { zones: FALLBACK_ZONES, live: false };
 }

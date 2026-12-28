@@ -13,8 +13,13 @@ async function run(pin, configured = false, body = {data:{serviceable:true,name:
   r=await run('400706',true,{data:{serviceable:true,name:'Nerul'}});assert.equal(r.response.body.serviceable,false);
   r=await run('421204',true,{data:{serviceable:true,name:null}});assert.equal(r.response.body.serviceable,false);
   r=await run('421204',true,{data:{serviceable:false,name:'Dombivli East'}});assert.equal(r.response.body.serviceable,false);
+  // The live API shape: { isServiceable, zoneName }. Zone is named plain "Dombivli".
+  r=await run('421204',true,{data:{isServiceable:true,zoneName:'Dombivli',message:'Great news!'}});assert.equal(r.response.body.serviceable,true);assert.equal(r.response.body.name,'Dombivli');
+  r=await run('421301',true,{data:{isServiceable:false,zoneName:null}});assert.equal(r.response.body.serviceable,false);assert.equal(r.response.status,200);
+  r=await run('400706',true,{data:{isServiceable:true,zoneName:'Nerul'}});assert.equal(r.response.body.serviceable,false);
+  r=await run('421204',true,{data:{isServiceable:true,zoneName:'Dombivlis'}});assert.equal(r.response.body.serviceable,false);
   assert.equal((await run('421204',true,'throw')).response.status,503);
   assert.equal((await run('421204',true,{})).response.status,503);
   assert.equal((await run('421204',true,undefined,false)).response.status,503);
-  console.log('PASS coverage: Dombivli East only, old zones rejected, invalid input, no implicit backend and upstream failures. All requests mocked.');
+  console.log('PASS coverage: Kalyan-Dombivli zones only (live isServiceable/zoneName and legacy shape), old zones rejected, invalid input, no implicit backend and upstream failures. All requests mocked.');
 })().catch(e=>{console.error(e);process.exit(1);});
