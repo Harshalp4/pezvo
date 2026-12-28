@@ -1,0 +1,30 @@
+.local-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #cbd9d1;border-bottom:1px solid #cbd9d1;margin:0}
+.local-facts>div{padding:24px 24px 24px 0}
+.local-facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#657a76;margin-bottom:10px}
+.local-facts dd{margin:0;font-size:16px;line-height:1.7;color:#24383b}
+.local-facts dd a{text-decoration:underline;text-underline-offset:4px}
+.local-copy{max-width:760px}
+.local-copy p{font-size:17px;line-height:1.85;color:#4f6366;margin:0 0 18px}
+.local-copy h2{font-size:clamp(28px,3vw,38px);line-height:1.2;font-weight:500;margin:0 0 20px}
+.local-copy h3{font-size:21px;font-weight:500;margin:28px 0 10px}
+.local-copy ul{margin:0 0 18px;padding-left:20px;color:#4f6366;font-size:16px;line-height:1.9}
+.local-rates{width:100%;border-collapse:collapse;margin:8px 0 6px}
+.local-rates caption{text-align:left;font-size:21px;font-weight:500;padding:0 0 12px}
+.local-rates th,.local-rates td{text-align:left;padding:14px 0;border-bottom:1px solid #cbd9d1;font-size:15px}
+.local-rates th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#657a76;font-weight:600}
+.local-rates td:last-child,.local-rates th:last-child{text-align:right;white-space:nowrap}
+.local-rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px}
+.local-links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.local-links a{display:inline-flex;border:1px solid #cbd9d1;border-radius:30px;padding:9px 16px;font-size:14px;background:#fff}
+.local-links a:hover{border-color:#044f60;color:#044f60}
+.local-updated{font-size:13px;color:#718082;margin-top:24px}
+.local-band{background:#edf2ef}
+.footer-areas{border-top:1px solid #dfe5df;margin-top:38px;padding-top:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;font-size:13px;color:#65787a}
+.footer-areas h2{margin:0!important;font-size:14px}
+.footer-areas a{color:#44595c}
+.footer-areas a:hover{color:#044f60}
+.footer-areas p{flex-basis:100%;margin:4px 0 0;font-size:12px;color:#87928d}
+@media(max-width:900px){.local-facts{grid-template-columns:1fr 1fr}.local-rate-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.local-facts{grid-template-columns:1fr}.local-facts>div{padding:18px 0;border-bottom:1px solid #dfe5df}.local-copy p{font-size:16px}}
+.local-copy p a,.local-copy li a,.local-facts dd a{text-decoration:underline;text-underline-offset:3px}
+.local-related-title{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#657a76;font-weight:600;margin:0}

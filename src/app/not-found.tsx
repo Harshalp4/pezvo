@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import OrderNow from "@/components/ui/OrderNow";
+
+export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (
@@ -22,6 +25,8 @@ export default function NotFound() {
           >
             See pricing
           </Link>
+          <Link href="/services" className="inline-flex items-center rounded-xl px-2 py-3.5 font-semibold text-ink underline underline-offset-4">All services</Link>
+          <Link href="/laundry/dombivli-east" className="inline-flex items-center rounded-xl px-2 py-3.5 font-semibold text-ink underline underline-offset-4">Laundry in Dombivli East</Link>
         </div>
       </div>
     </section>

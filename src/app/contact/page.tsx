@@ -7,7 +7,7 @@ import BrandDrop from "@/components/pezvo/BrandDrop";
 import { site, whatsappLink } from "@/lib/site";
 import { LocalCoverage } from "@/components/pezvo/RefreshSections";
 
-export const metadata = pageMetadata('Contact PEZVO in Dombivli East', 'Call or WhatsApp PEZVO for laundry, dry cleaning, pickup and commercial enquiries in Dombivli East. Visit our Runwal Gardens store.', "/contact");
+export const metadata = pageMetadata("Contact PEZVO Laundry in Dombivli East 421204", "Call or WhatsApp PEZVO on +91 91850 57060 for laundry, dry cleaning and pickups in Dombivli East 421204, or visit our store at R Galleria, Runwal Gardens.", "/contact");
 
 export default async function Contact() {
 

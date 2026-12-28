@@ -11,6 +11,8 @@ const nextConfig = {
       // Marketing tracked links / QR codes: the API records the scan and sends
       // the visitor to the right store. 302 so each scan reaches the API.
       { source: "/go/:slug", destination: "https://api.pezvo.in/go/:slug", statusCode: 302 },
+      // /laundry has no page of its own; the Dombivli East hub is the area page.
+      { source: "/laundry", destination: "/laundry/dombivli-east", permanent: true },
       {
         // /coverage was folded into /contact — "do you serve my area" is a
         // contact question.

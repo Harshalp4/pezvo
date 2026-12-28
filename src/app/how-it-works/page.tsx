@@ -9,7 +9,7 @@ import { RefreshClosing } from "@/components/pezvo/RefreshSections";
 import { APP_URL, site, whatsappLink } from "@/lib/site";
 import "./how-it-works.css";
 
-export const metadata = pageMetadata('How PEZVO Works — Pickup, Care & Delivery', 'See how PEZVO pickup and garment care work in Dombivli East, from booking to delivery. Prepare with our checklist and first-pickup FAQs.', "/how-it-works");
+export const metadata = pageMetadata("How PEZVO Works: Laundry Pickup, Care & Delivery", "See how PEZVO laundry pickup works in Dombivli East 421204, from booking a slot in the app to doorstep delivery, with a checklist and first-pickup FAQs.", "/how-it-works");
 
 const questions = [
   ["How do I book my first pickup?", "Open the PEZVO web app using Book a pickup, or contact us by phone or WhatsApp. Share your items, address and preferred timing. Check your booking details and confirm any special requirements with the team."],

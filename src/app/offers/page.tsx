@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/seo";
 import OffersHero from "@/components/offers/OffersHero";
 import { Closing } from "@/components/pezvo/Sections";
 import RewardsSection from "@/components/offers/RewardsSection";
@@ -9,9 +10,9 @@ import { getLiveOffers, getRewards } from "@/lib/offers";
 
 export const revalidate = 600;
 export const metadata: Metadata = {
-  title: "Offers & rewards",
-  description: "PEZVO rewards, all in rupees: ₹300 welcome Pezvo Cash, every 6th order free, cashback, Refer & Earn and this week's coupon. How each offer works, in plain words.",
-  alternates: { canonical: "/offers" },
+  title: "Laundry Offers & Pezvo Cash Rewards in Rupees",
+  description: "PEZVO rewards, all in rupees: ₹300 welcome Pezvo Cash, every 6th order free, cashback, Refer & Earn and this week's coupon. How each offer works, plainly.",
+  alternates: { canonical: canonicalUrl("/offers") },
 };
 
 export default async function Offers() {

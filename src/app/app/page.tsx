@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Download, Smartphone, ArrowUpRight } from "lucide-react";
 import { APP_URL, site, whatsappLink } from "@/lib/site";
 import AppShowcase from "@/components/pezvo/AppShowcase";
-export const metadata = pageMetadata('PEZVO App — Download for iPhone & Android', 'Download PEZVO from the App Store or Google Play and book garment care in Dombivli East.', "/app");
+export const metadata = pageMetadata("PEZVO Laundry App for Android & iPhone, Free Pickup", "Download the PEZVO laundry app on Google Play or the App Store. Book dry cleaning and steam press pickups in Dombivli East and earn Pezvo Cash in rupees.", "/app");
 export default function AppPage(){return <><AppShowcase page/>
 <section className="pz-section refresh-app-download" id="downloads"><div className="pz-container refresh-app-download-grid"><div><p className="pz-eyebrow">YOUR NEXT CHAPTER IN CARE</p><h2>One place.<br/><em>Every little detail.</em></h2><p>Explore actual screens from the PEZVO customer app above. Download PEZVO for iPhone from the App Store or for Android from Google Play, or use the web app below.</p>
 <div className="refresh-download-options"><article><Smartphone size={24}/><h3>Use PEZVO on the web</h3><p>Open the existing PEZVO web app in your browser.</p><a href={APP_URL} className="pz-button">Open web app <ArrowUpRight size={17}/></a></article>

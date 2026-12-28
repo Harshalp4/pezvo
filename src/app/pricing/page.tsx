@@ -11,7 +11,7 @@ import { getRewards, ordinal } from "@/lib/offers";
 import "@/components/offers/offers.css";
 import "./pricing.css";
 
-export const metadata = pageMetadata('Laundry & Dry Cleaning Prices in Dombivli East', 'Explore PEZVO prices for dry cleaning, steam ironing, shoes and household fabrics in Dombivli East. Final care and quotes confirmed before cleaning.', "/pricing");
+export const metadata = pageMetadata("Laundry & Dry Cleaning Prices in Dombivli East", "Laundry and dry cleaning prices in Dombivli East: per-piece rates for dry cleaning, steam press, shoes, linen, curtains and carpets, confirmed before cleaning.", "/pricing");
 export const revalidate = 3600;
 
 export default async function Pricing({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
