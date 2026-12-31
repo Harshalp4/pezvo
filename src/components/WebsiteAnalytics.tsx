@@ -5,8 +5,8 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-// Disabled until the deployment explicitly sets this public measurement ID.
-const measurementId = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
+// Public web stream ID. AnalyticsChoice mounts this only on the live site after opt-in.
+export const measurementId = "G-1V8QJFXXRG";
 const enabled = !!measurementId && /^G-[A-Z0-9]+$/.test(measurementId);
 
 declare global {
@@ -20,8 +20,8 @@ declare global {
 export function trackWebsiteEvent(name: "generate_lead" | "contact_click" | "app_store_click", params: Record<string, string> = {}) {
   if (typeof window === "undefined") return;
   if (name === "generate_lead") window.fbq?.("track", "Lead", { content_name: params.service });
-  if (!enabled) return;
-  window.gtag?.("event", name, params);
+  if (!enabled || Reflect.get(window, "ga-disable-" + measurementId)) return;
+  window.gtag?.("event", name, name === "generate_lead" ? {} : params);
 }
 
 export default function WebsiteAnalytics() {
@@ -58,7 +58,13 @@ export default function WebsiteAnalytics() {
     if (!enabled) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer!.push(arguments); };
-    if (!lastPage.current) window.gtag("js", new Date());
+    if (!lastPage.current) {
+      window.gtag("consent", "default", {
+        analytics_storage: "granted", ad_storage: "denied",
+        ad_user_data: "denied", ad_personalization: "denied",
+      });
+      window.gtag("js", new Date());
+    }
     window.gtag("config", measurementId, {
       send_page_view: false,
       allow_google_signals: false,
@@ -84,5 +90,5 @@ export default function WebsiteAnalytics() {
     document.addEventListener("click", click);
     return () => document.removeEventListener("click", click);
   }, [pathname]);
-  return enabled ? <Script src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} strategy="afterInteractive" /> : null;
+  return enabled ? <Script src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} referrerPolicy="no-referrer" strategy="afterInteractive" /> : null;
 }

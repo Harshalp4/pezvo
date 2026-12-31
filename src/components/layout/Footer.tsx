@@ -1,3 +1,4 @@
+import AnalyticsChoice from "../AnalyticsChoice";
 import Link from "next/link";
 import BrandLogo from "@/components/pezvo/BrandLogo";
 import { ArrowUpRight, Phone } from "lucide-react";
@@ -16,5 +17,5 @@ export default function Footer() {
   </div>
   <FooterAreas alsoSearchedAs={ALSO_SEARCHED_AS}/>
   <div className="pz-container"><div className="footer-connect"><div className="footer-connect-copy"><p className="pz-eyebrow">A LITTLE CARE. ALWAYS CLOSE.</p><h2>PEZVO, wherever life takes you.</h2><Link href="/app">Explore the app <ArrowUpRight size={16}/></Link></div><div className="footer-connect-links"><div className="footer-socials" aria-label="PEZVO social channels">{(activeSocials.length?activeSocials:socials).map(s=>site.social[s.name]?<a href={site.social[s.name]} aria-label={`PEZVO on ${s.label}`} key={s.name} target="_blank" rel="noopener noreferrer"><SocialIcon name={s.name}/></a>:<span key={s.name} className="footer-social-pending" role="img" aria-label={`${s.label} link coming soon`} title={`${s.label} — coming soon`}><SocialIcon name={s.name}/></span>)}</div>{!activeSocials.length&&<p className="footer-social-note">Social channels coming soon.</p>}<div className="footer-app-badges">{[{name:"Google Play",url:site.playStore,apple:false},{name:"App Store",url:site.appStore,apple:true}].map(store=><a key={store.name} href={store.url||"/app#downloads"} className="footer-store-badge" aria-label={store.url?`Download PEZVO on ${store.name}`:`PEZVO on ${store.name}: coming soon. View app details.`} {...(store.url?{target:"_blank",rel:"noopener noreferrer"}:{})}><StoreIcon apple={store.apple}/><span><small>{store.url?(store.apple?"DOWNLOAD ON THE":"GET IT ON"):"COMING SOON ON"}</small><strong>{store.name}</strong></span></a>)}</div></div></div></div>
-  <div className="pz-container pz-footer-bottom"><p>© {new Date().getFullYear()} PEZVO. All rights reserved.</p><div><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of service</Link></div><span>{site.promise}</span></div></footer>;
+  <div className="pz-container pz-footer-bottom"><p>© {new Date().getFullYear()} PEZVO. All rights reserved.</p><div><Link href="/privacy">Privacy policy</Link><AnalyticsChoice /><Link href="/terms">Terms of service</Link></div><span>{site.promise}</span></div></footer>;
 }
