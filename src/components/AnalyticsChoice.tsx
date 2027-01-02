@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { clearCampaign } from "@/lib/attribution";
 import { createPortal } from "react-dom";
 import WebsiteAnalytics, { measurementId } from "./WebsiteAnalytics";
 import styles from "./AnalyticsChoice.module.css";
@@ -13,6 +14,7 @@ function applyChoice(choice: Choice) {
   const disabled = choice === "decline";
   Reflect.set(window, "ga-disable-" + measurementId, disabled);
   if (!disabled) return;
+  clearCampaign();
   window.gtag = undefined;
   for (const cookie of document.cookie.split(";")) {
     const name = cookie.split("=")[0].trim();

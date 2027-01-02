@@ -12,7 +12,7 @@ window.location.search='';stored.set('presso_campaign_v1',JSON.stringify({value:
 window.localStorage.getItem=()=>{throw Error('blocked')};assert.equal(readCampaign(),'');
 console.log('PASS attribution navigation, replacement, expiry, allowlist and unavailable storage');
 
-const play = 'https://play.google.com/store/apps/details?id=com.presso.presso_app';
+const play = 'https://play.google.com/store/apps/details?id=com.pezvo.customer';
 const tagged = new URL(ctx.exports.attributedPlayUrl(play, 'utm_source=instagram&utm_medium=organic_social&email=private'));
 assert.equal(tagged.searchParams.get('referrer'), 'utm_source=instagram&utm_medium=organic_social');
 assert.equal(ctx.exports.attributedPlayUrl('https://example.com', 'utm_source=x'), 'https://example.com');
@@ -27,3 +27,19 @@ assert.equal(ios.searchParams.get('pt'), '123456');
 assert.equal(ctx.exports.attributedAppleUrl('https://example.com', 'utm_source=ig', '123456'), 'https://example.com');
 assert.equal(ctx.exports.attributedAppleUrl(apple, 'utm_campaign='+'a'.repeat(31), '123456'), apple);
 console.log('PASS Apple token validation, campaign length and destination restriction');
+
+const {bookingLabels, attributedBookingUrl} = ctx.exports;
+for (const [source, medium] of [['google','business_profile'],['palava_society','qr'],
+ ['instagram','organic_social'],['facebook','organic_social']]) {
+ const tags='utm_source='+source+'&utm_medium='+medium+'&utm_campaign=palava-2027-01-02';
+ const dirty=tags+'&utm_content=private&email=private&phone=1234567890';
+ assert.deepEqual({...bookingLabels(dirty)},{campaign_source:source,campaign_medium:medium,campaign_name:'palava-2027-01-02'});
+ assert.equal(attributedBookingUrl('https://app.pezvo.in/',dirty),'https://app.pezvo.in/?'+tags);
+ assert.equal(new URL(ctx.exports.attributedPlayUrl(play,tags)).searchParams.get('referrer'),tags);
+ assert.equal(bookingLabels(tags+'&utm_source=google'),undefined);
+ assert.equal(bookingLabels(tags.replace('01-02','02-31')),undefined);
+ for(const other of ['http://app.pezvo.in','https://app.pezvo.in.fake/','https://app.pezvo.in/orders']){
+   assert.equal(attributedBookingUrl(other,tags),other);
+ }
+}
+console.log('PASS four booking channels, app destination, GA labels and invalid inputs');

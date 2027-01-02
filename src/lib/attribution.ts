@@ -33,7 +33,7 @@ export function readCampaign(): string {
 export function attributedPlayUrl(href: string, campaign: string): string {
   try {
     const url = new URL(href);
-    if (url.origin !== 'https://play.google.com' || url.pathname !== '/store/apps/details' || url.searchParams.get('id') !== 'com.presso.presso_app') return href;
+    if (url.origin !== 'https://play.google.com' || url.pathname !== '/store/apps/details' || url.searchParams.get('id') !== 'com.pezvo.customer') return href;
     const safe = campaignFromSearch(campaign);
     if (safe) url.searchParams.set('referrer', safe);
     else url.searchParams.delete('referrer');
@@ -55,4 +55,37 @@ export function attributedAppleUrl(href: string, campaign: string, providerToken
     url.searchParams.set('mt', '8');
     return url.toString();
   } catch { return href; }
+}
+
+// Only these Agent HQ labels may cross to Analytics or the booking web app.
+export function bookingLabels(search: string) {
+  const fields = new URLSearchParams(search);
+  const source = fields.get('utm_source') || '';
+  const medium = fields.get('utm_medium') || '';
+  const name = fields.get('utm_campaign') || '';
+  const channels = new Map([['google','business_profile'],['palava_society','qr'],
+    ['instagram','organic_social'],['facebook','organic_social']]);
+  if (['utm_source','utm_medium','utm_campaign'].some(key => fields.getAll(key).length !== 1)
+    || channels.get(source) !== medium || !/^palava-\d{4}-\d{2}-\d{2}$/.test(name)) return;
+  const day = name.slice(7);
+  const date = new Date(day);
+  if (!Number.isFinite(date.valueOf()) || date.toISOString().slice(0,10) !== day) return;
+  return { campaign_source: source, campaign_medium: medium, campaign_name: name };
+}
+
+export function bookingCampaign(campaign: string) {
+  const labels = bookingLabels(campaign);
+  return labels ? new URLSearchParams({
+    utm_source: labels.campaign_source, utm_medium: labels.campaign_medium, utm_campaign: labels.campaign_name,
+  }).toString() : '';
+}
+
+export function attributedBookingUrl(href: string, campaign: string) {
+  const tags = bookingCampaign(campaign);
+  if (!tags || !/^https:\/\/app\.pezvo\.in\/?$/.test(href)) return href;
+  return 'https://app.pezvo.in/?' + tags;
+}
+
+export function clearCampaign() {
+  try { window.localStorage.removeItem(STORAGE_KEY); } catch { /* unavailable */ }
 }

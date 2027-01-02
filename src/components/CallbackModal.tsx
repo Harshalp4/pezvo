@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { readCampaign } from "@/lib/attribution";
+import { bookingCampaign, readCampaign } from "@/lib/attribution";
 import { trackWebsiteEvent } from "./WebsiteAnalytics";
 import Modal, { CloseButton } from "./ui/Modal";
 import { VerifiedSeal } from "./motion/Motifs";
@@ -19,7 +19,6 @@ export default function CallbackModal({ seed, onClose }: { seed: CallbackSeed; o
   const [slot, setSlot] = useState<string>(SLOTS[0]);
   const [notes, setNotes] = useState("");
   const [hp, setHp] = useState(""); // honeypot
-  const [utm, setUtm] = useState("");
   const [zones, setZones] = useState<string[]>([]);
 
   const [busy, setBusy] = useState(false);
@@ -27,7 +26,6 @@ export default function CallbackModal({ seed, onClose }: { seed: CallbackSeed; o
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setUtm(readCampaign());
     // Populate the pincode datalist from live coverage.
     fetch("/api/zones")
       .then((r) => r.json())
@@ -56,7 +54,7 @@ export default function CallbackModal({ seed, onClose }: { seed: CallbackSeed; o
           preferredSlot: slot,
           notes: notes || undefined,
           source: seed.source || "site",
-          utm: utm || undefined,
+          utm: window.gtag ? bookingCampaign(readCampaign()) || undefined : undefined,
           hp,
         }),
       });

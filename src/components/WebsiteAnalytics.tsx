@@ -1,6 +1,6 @@
 "use client";
 
-import { attributedAppleUrl, attributedPlayUrl, readCampaign } from "@/lib/attribution";
+import { attributedBookingUrl, bookingCampaign, bookingLabels, attributedAppleUrl, attributedPlayUrl, readCampaign } from "@/lib/attribution";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -29,15 +29,20 @@ export default function WebsiteAnalytics() {
   const lastPage = useRef<string | null>(null);
   useEffect(() => {
     // Decorate rendered links too, so open-in-new-tab retains the campaign.
+    const originals = new Map<HTMLAnchorElement, string>();
     const decorate = () => {
-      const campaign = readCampaign();
+      const campaign = bookingCampaign(readCampaign());
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="https://app.pezvo.in"]').forEach(link => {
+        const next = attributedBookingUrl(originals.get(link) || link.href, campaign);
+        if (next !== link.href) { if (!originals.has(link)) originals.set(link, link.href); link.href = next; }
+      });
       document.querySelectorAll<HTMLAnchorElement>('a[href^="https://play.google.com/"]').forEach(link => {
         const next = attributedPlayUrl(link.href, campaign);
-        if (next !== link.href) link.href = next;
+        if (next !== link.href) { if (!originals.has(link)) originals.set(link, link.href); link.href = next; }
       });
       document.querySelectorAll<HTMLAnchorElement>('a[href^="https://apps.apple.com/"]').forEach(link => {
         const next = attributedAppleUrl(link.href, campaign, process.env.NEXT_PUBLIC_APPLE_PROVIDER_TOKEN || "");
-        if (next !== link.href) link.href = next;
+        if (next !== link.href) { if (!originals.has(link)) originals.set(link, link.href); link.href = next; }
       });
     };
     decorate();
@@ -51,7 +56,11 @@ export default function WebsiteAnalytics() {
       if (store) trackWebsiteEvent("app_store_click", { store, page_path: pathname });
     };
     document.addEventListener("click", onStoreClick);
-    return () => { observer.disconnect(); document.removeEventListener("click", onStoreClick); };
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("click", onStoreClick);
+      originals.forEach((href, link) => { if (link.isConnected) link.href = href; });
+    };
   }, [pathname]);
   useEffect(() => {
     readCampaign();
@@ -66,6 +75,8 @@ export default function WebsiteAnalytics() {
       window.gtag("js", new Date());
     }
     window.gtag("config", measurementId, {
+      // Attribute this landing only. Keep raw query strings and form values out of GA.
+      ...bookingLabels(window.location.search),
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
