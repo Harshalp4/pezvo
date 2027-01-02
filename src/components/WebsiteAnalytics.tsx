@@ -3,7 +3,7 @@
 import { attributedBookingUrl, bookingCampaign, bookingLabels, attributedAppleUrl, attributedPlayUrl, readCampaign } from "@/lib/attribution";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Public web stream ID. AnalyticsChoice mounts this only on the live site after opt-in.
 export const measurementId = "G-1V8QJFXXRG";
@@ -26,6 +26,7 @@ export function trackWebsiteEvent(name: "generate_lead" | "contact_click" | "app
 
 export default function WebsiteAnalytics() {
   const pathname = usePathname();
+  const [tagReady, setTagReady] = useState(false);
   const lastPage = useRef<string | null>(null);
   useEffect(() => {
     // Decorate rendered links too, so open-in-new-tab retains the campaign.
@@ -63,8 +64,17 @@ export default function WebsiteAnalytics() {
     };
   }, [pathname]);
   useEffect(() => {
-    readCampaign();
     if (!enabled) return;
+    // The Google library can read document.location independently of page_location.
+    // Narrow the campaign landing URL before loading it. Leave functional URLs alone.
+    const labels = bookingLabels(window.location.search);
+    const tags = bookingCampaign(window.location.search);
+    if (window.location.search && window.location.search !== "?" + tags) {
+      if (!tags || !["/laundry/dombivli-east/pickup-delivery", "/book-pickup"].includes(pathname)) return;
+      window.history.replaceState(window.history.state, "", pathname + "?" + tags + window.location.hash);
+    }
+    const pageLocation = window.location.origin + pathname + (tags ? "?" + tags : "");
+    setTagReady(true);
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer!.push(arguments); };
     if (!lastPage.current) {
@@ -76,16 +86,16 @@ export default function WebsiteAnalytics() {
     }
     window.gtag("config", measurementId, {
       // Attribute this landing only. Keep raw query strings and form values out of GA.
-      ...bookingLabels(window.location.search),
+      ...labels,
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: window.location.origin + pathname,
+      page_location: pageLocation,
       page_referrer: "",
     });
     if (lastPage.current !== pathname) {
       lastPage.current = pathname;
-      window.gtag("event", "page_view", { page_location: window.location.origin + pathname, page_title: document.title });
+      window.gtag("event", "page_view", { page_location: pageLocation, page_title: document.title });
       if (pathname === "/services" || pathname.startsWith("/services/")) {
         window.gtag("event", "service_view", { service_path: pathname });
       }
@@ -101,5 +111,5 @@ export default function WebsiteAnalytics() {
     document.addEventListener("click", click);
     return () => document.removeEventListener("click", click);
   }, [pathname]);
-  return enabled ? <Script src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} referrerPolicy="no-referrer" strategy="afterInteractive" /> : null;
+  return enabled && tagReady ? <Script src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} referrerPolicy="no-referrer" strategy="afterInteractive" /> : null;
 }
