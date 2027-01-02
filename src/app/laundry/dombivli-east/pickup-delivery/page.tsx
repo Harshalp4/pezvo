@@ -10,8 +10,8 @@ import { LOCAL_CONTENT_UPDATED, SERVED_PINCODE, getTurnaround } from "@/lib/loca
 export const revalidate = 3600;
 const PATH = "/laundry/dombivli-east/pickup-delivery";
 export const metadata = pageMetadata(
-  "Laundry Pickup & Delivery App in Dombivli East",
-  "Online laundry and doorstep dry cleaning in Dombivli East 421204. Book free pickup in the PEZVO app; delivery in 48 hours, or 24-hour express when you need it.",
+  "Laundry pickup in Dombivli East",
+  "Need laundry picked up in Dombivli East? Check availability for your building and request a pickup with PEZVO.",
   PATH,
 );
 
